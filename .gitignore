@@ -1,0 +1,25 @@
+# Keep personal albums, archives and raw media local.
+.DS_Store
+.env
+.env.*
+node_modules/
+private/
+personal/
+*.zip
+*.mov
+*.mp4
+*.m4a
+*.heic
+*.tif
+*.tiff
+*.jpeg
+*.jpg
+*.png
+!docs/mobile.png
+!docs/desktop.png
+*.json
+!references/example.json
+*.html
+!assets/album.html
+!assets/球迷卡册生成器.html
+!examples/demo.html
