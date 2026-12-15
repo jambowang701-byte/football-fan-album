@@ -1,0 +1,28 @@
+{
+  "team": "海岬联",
+  "code": "HCU",
+  "city": "海岬",
+  "stadium": "海湾公园球场",
+  "colors": ["#008474", "#CB4935", "#FFD16E"],
+  "matches": [
+    {
+      "date": "2025-05-17", "home": "海岬联", "away": "山城竞技", "score": [2, 1],
+      "competition": "海岸杯", "season": "2025", "venue": "海湾公园球场", "style": "retro",
+      "players": [
+        {"id":"zhou","name":"周澈","alias":"CHE ZHOU","side":"home","number":11,"role":"starter","goals":1,"assists":1,"kit":"home","look":{"hair":"sweep","skin":"#f0aa76","ink":"#17263A"},"memory":"进球时，前排的大叔把围巾举反了。我们笑着一起唱完了整首歌。"},
+        {"id":"lin","name":"林野","alias":"YE LIN","side":"home","number":9,"role":"substitute","goals":1,"assists":0,"kit":"home","look":{"hair":"curls","skin":"#af6d51","beard":true}},
+        {"name":"余鸣","alias":"MING YU","side":"home","number":8,"role":"starter","goals":0,"assists":1,"kit":"home","look":{"hair":"mop","skin":"#edb084"}},
+        {"name":"陈泽","alias":"ZE CHEN","side":"away","number":18,"role":"starter","goals":1,"assists":0,"look":{"hair":"buzz","skin":"#df996d"}}
+      ]
+    },
+    {
+      "date": "2025-04-06", "home": "灯塔城", "away": "海岬联", "score": [0, 1],
+      "competition": "港湾联赛", "season": "2025", "venue": "白帆球场", "style": "watercolor",
+      "players": [
+        {"id":"zhou","name":"周澈","alias":"CHE ZHOU","side":"away","number":11,"role":"substitute","goals":1,"assists":0,"kit":"away","memory":"第一次坐客队看台。他跑到角旗旁边，朝我们这边指了一下。"},
+        {"id":"lin","name":"林野","alias":"YE LIN","side":"away","number":9,"role":"starter","goals":0,"assists":1,"kit":"away"},
+        {"name":"陶风","alias":"FENG TAO","side":"home","number":1,"role":"starter","goals":0,"kit":"keeper","look":{"hair":"bun","skin":"#ba7455"}}
+      ]
+    }
+  ]
+}
