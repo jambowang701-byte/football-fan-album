@@ -23,3 +23,12 @@ personal/
 !assets/album.html
 !assets/球迷卡册生成器.html
 !examples/demo.html
+
+!examples/demo.en.html
+!examples/demo.es.html
+!examples/demo.pl.html
+!docs/desktop-en.png
+!docs/desktop-es.png
+!docs/desktop-pl.png
+!docs/mobile-pl.png
+!docs/poster-pl.png

@@ -1,0 +1,112 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
+const loc=file=>pathToFileURL(path.resolve(file)).href
+process.chdir(path.join(__dirname,'..'))
+const langs=['zh','en','es','pl'],a=k=>'[data-action="'+k+'"]'
+const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'fan-album-'))+path.sep
+console.log('QA',dir)
+;(async()=>{
+ const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
+ const problems=[]
+ try{
+ for(const lang of ['pl','es','en','zh']){
+ const page=async (w,file)=>{
+  const p=await b.newPage({offline:true,viewport:{width:w,height:w<800?844:930},isMobile:w<800,hasTouch:w<800,acceptDownloads:true,locale:lang==='zh'?'zh-CN':lang})
+  p.on('pageerror',err=>{console.log('Error',err.stack.slice(0,320));problems.push(err.message)})
+  p.on('request',req=>{if(/^http/.test(req.url()))problems.push(req.url())})
+  p.setDefaultTimeout(3600)
+  await p.goto(loc(file))
+  return p
+ }
+ let p=await page(390,'assets/球迷卡册生成器.html')
+ const first=s=>p.locator(s).first(),click=selector=>first(selector).click()
+ const fit=async label=>{
+  const [w,d,m,h,bad]=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('dialog[open]')?.clientWidth||0,document.querySelector('dialog[open]')?.scrollWidth||0,document.body.innerText.split('\n').filter(l=>/[\u4e00-\u9fff]|undefined|\$\{|NaN|tr\(/.test(l)&&l!=='简体中文')])
+  if(w<d||m+2<h)problems.push([label,w,d,m,h])
+  if(lang!=='zh'&&bad.length)problems.push([label,bad.slice(0,3)])
+ }
+ async function snap(name){await p.waitForTimeout(100);await p.screenshot({path:dir+lang+name+'.png'})}
+ const close=async()=>{await click('.modal-top .close');await p.waitForSelector('dialog[open]',{state:'detached'})}
+ const width=async w=>p.setViewportSize({width:w,height:844})
+ const current=async()=>p.inputValue('#language')
+ assert.equal(await current(),lang)
+ await fit('generator');await snap('generator')
+ await p.fill('#data','{"team":"Łódź"}')
+ await p.selectOption('#language',lang==='pl'?'es':'pl')
+ await p.selectOption('#language',lang)
+ assert.equal(await p.inputValue('#data'),'{"team":"Łódź"}')
+ await p.fill('#data','')
+ await p.fill('#team','FC TEST');await p.fill('#games','2025 + test')
+ assert((await p.inputValue('#manual')).includes('FC TEST'))
+ await click('#build')
+ await fit('empty')
+ await p.fill('#data','{"team":"FC","matches":[{"date":"test"}]}');await click('#build');await fit('invalid')
+ assert((await p.innerText('#status')).includes('1'))
+ assert(!(await p.innerText('#status')).includes('undefined'))
+ await click('#data');await p.fill('#data','')
+ await click('#example')
+ const [dl]=await Promise.all([p.waitForEvent('download'),click('#build')])
+ const demo='examples/demo'+(lang==='zh'?'':'.'+lang)+'.html'
+ assert.equal(fs.readFileSync(await dl.path(),'utf8')===fs.readFileSync(demo,'utf8'),true,'generator parity')
+ await fit('generated')
+ await p.close()
+ p=await page(390,demo)
+ await p.waitForSelector('.stage-card[data-pos="0"] img')
+ const count=async()=>p.evaluate(()=>statistics(getMatches()))
+ assert.deepEqual(await count(),[2,5,7])
+ await fit('initial');await snap('home')
+ const front=first('.stage-card[data-pos="0"] .ink-name strong')
+ assert(await front.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'clipped player name '+lang)
+ const before=await p.evaluate(()=>JSON.stringify(getMatches()))
+ for(const target of langs){await p.selectOption('#language',target);assert.equal(await current(),target);assert.deepEqual(await count(),[2,5,7])}
+ await p.selectOption('#language',lang)
+ assert.equal(await p.evaluate(()=>JSON.stringify(getMatches())),before)
+ for(const w of [320,360,430,531,768,1280]){await width(w);await fit('home '+w);if(w===320||w===1280)await snap('home'+w)}
+ await width(390)
+ await click(a('next'));await click(a('previous'));await click(a('flip'));await fit('flip');await p.waitForTimeout(300);await snap('flip');await click(a('flip'))
+ await click(a('instant-art')+'[data-key="manga"]')
+ await click('.stage-card[data-pos="0"]');await fit('details');await snap('detail')
+ assert.equal(await p.locator('.date-rail button').count(),2)
+ await p.locator('.date-rail button').last().click()
+ await click(a('souvenir'));await p.waitForSelector('#souvenir-image:visible');await fit('souvenir')
+ await close()
+ await click('.stage-card[data-pos="0"]');await click(a('memory-edit'))
+ await fit('memory');await p.fill('textarea[name="memory"]','Łódź ♥ 徐 — {0} <script>ok</script>');await first('[data-upload]').setInputFiles(dir+lang+'home.png')
+ await click('#roster-form button[type=submit]');await p.waitForSelector('#detail-media img');await close()
+ await p.selectOption('#language',lang==='pl'?'es':'pl');await p.reload()
+ assert.equal(await current(),lang==='pl'?'es':'pl')
+ assert.equal(await p.evaluate(()=>getMatches()[0].players[0].memory),'Łódź ♥ 徐 — {0} <script>ok</script>')
+ await p.selectOption('#language',lang)
+ await click('.more');await click(a('template'));await fit('styles');await close()
+ await click('.more');await click(a('backup'));await fit('backup')
+ await click(a('export-album'));await p.waitForSelector('#archive-result a[download]')
+ const [zip]=await Promise.all([p.waitForEvent('download'),click('#archive-result a[download]')])
+ await zip.saveAs(dir+lang+'.zip');await close()
+ const original=p
+ p=await page(320,demo)
+ await click('.more');await click(a('backup'));await p.locator('#archive-file').setInputFiles(dir+lang+'.zip');await click(a('import-album'))
+ await p.waitForFunction(()=>getMatches()[0].players[0].media?.length===1)
+ assert.deepEqual(await count(),[2,5,7])
+ await p.close();p=original
+ await click('[data-tab=matches]');await fit('matches')
+ await p.fill('#match-search','TEST')
+ await p.selectOption('#language',lang==='pl'?'en':'pl')
+ assert.equal(await p.inputValue('#match-search'),'TEST')
+ await p.selectOption('#language',lang)
+ await p.fill('#match-search','')
+ await click(a('match-view'));await p.waitForSelector('.squad-player');await fit('squad')
+ await click(a('edit-match'));await fit('edit');await click('#match-form button[type=submit]');await fit('roster');await click('#roster-form button[type=submit]');await p.waitForTimeout(250)
+ assert.deepEqual(await count(),[2,5,7])
+ if(await p.locator('dialog[open]').count())await close()
+ await click('[data-tab=recap]');await fit('recap');await snap('recap')
+ for(let i=0;i<3;i++)await p.locator(a('pick-card')).nth(i).click()
+ await p.selectOption('#language',lang==='zh'?'pl':'zh');await p.selectOption('#language',lang)
+ assert.equal(await p.locator(a('pick-card')).nth(3).getAttribute('aria-disabled'),'true')
+ await click(a('generate-share'));await p.waitForSelector('img.share-image');await p.waitForFunction(()=>document.querySelector('.share-image').naturalWidth>0);await fit('poster')
+ assert.equal(await p.locator('img.share-image').evaluate(e=>e.naturalWidth),1080)
+ const [poster]=await Promise.all([p.waitForEvent('download'),click('a[download]')]);await poster.saveAs(dir+lang+'-poster.png')
+ await p.close()
+ console.log(lang,'passed',JSON.stringify(problems).slice(0,300))
+ }
+ }finally{await b.close()}
+ assert.deepEqual(problems,[])
+})().catch(err=>{console.error(err.message.slice(0,500),err.stack.slice(-360));process.exitCode=1})

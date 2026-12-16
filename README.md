@@ -1,4 +1,16 @@
-# 球迷卡册 · football-fan-album
+# Football Fan Album · 球迷卡册
+
+**简体中文** · [English](docs/en.md) · [Español](docs/es.md) · [Polski](docs/pl.md)
+
+| Language | Quick start | Offline HTML |
+| --- | --- | --- |
+| 简体中文 | [开始制作](#先试一张卡) | [下载中文示例](https://github.com/jambowang701-byte/football-fan-album/releases/download/v1.1.0/demo.zh.html) |
+| English | [Make your own album](docs/en.md) | [Download demo](https://github.com/jambowang701-byte/football-fan-album/releases/download/v1.1.0/demo.en.html) |
+| Español | [Crea tu álbum](docs/es.md) | [Descargar ejemplo](https://github.com/jambowang701-byte/football-fan-album/releases/download/v1.1.0/demo.es.html) |
+| Polski | [Stwórz swój album](docs/pl.md) | [Pobierz przykład](https://github.com/jambowang701-byte/football-fan-album/releases/download/v1.1.0/demo.pl.html) |
+
+[**Download the generator · 下载生成器 · Descargar generador · Pobierz kreator**](https://github.com/jambowang701-byte/football-fan-album/releases/download/v1.1.0/fan-album-starter-v1.1.0.zip)
+
 
 **你在现场看过谁？同一个球员，又看过几次？**
 
@@ -8,9 +20,9 @@
 
 ## 先试一张卡
 
-**[下载球迷版 ZIP](https://github.com/jambowang701-byte/football-fan-album/releases/download/v1.0.0/fan-album-starter-v1.0.0.zip)** · [查看版本说明](https://github.com/jambowang701-byte/football-fan-album/releases/tag/v1.0.0)
+**[下载球迷版 ZIP](https://github.com/jambowang701-byte/football-fan-album/releases/download/v1.1.0/fan-album-starter-v1.1.0.zip)** · [查看版本说明](https://github.com/jambowang701-byte/football-fan-album/releases/tag/v1.1.0)
 
-解压后先打开 `02_球迷卡册示例.html`，再用 `01_球迷卡册生成器.html` 制作自己的版本。下文中的路径对应源码版。
+解压后先打开 `02-demo.zh.html`，再用 `01-generator.html` 制作自己的版本。生成器会优先使用浏览器支持的语言，顶部可随时切换。生成器下载的卡册沿用当时选定的语言。切换语言不会翻译或重写球员姓名、队名和私人回忆。下文中的路径对应源码版。
 
 如果你下载了仓库源码，请解压后在电脑浏览器里打开 `examples/demo.html`。里面是**两场虚构比赛、五位球员、七张比赛卡**。试着翻开周澈的卡背，点进其中一场，再给它换个画风。可以继续添加更多比赛。
 
@@ -34,6 +46,20 @@ node scripts/build.cjs references/example.json ../my-fan-album.html
 ```
 
 生成后，用浏览器打开上一级目录中的 `my-fan-album.html`。再次运行时换一个输出文件名，以免覆盖先前的成品。
+
+## Languages and development
+
+Set the optional top-level `language` field to `zh`, `en`, `es` or `pl`. For example, `"language": "pl"` opens the Polish interface on first use. When omitted, the interface follows the browser language and falls back to English. A saved preference for this album takes priority. The selector changes the interface, date labels, exports and share images. Names and notes keep their original spelling. Set `fictional` only for demo data.
+
+The [language tables](scripts/locales.cjs) and [language picker](scripts/language.js) run locally. Edit those sources and the markup outside the generated blocks. The build script keeps the generator and four examples in sync. Node.js 18+ is sufficient for the build and data tests.
+
+```sh
+node scripts/sync.cjs
+node scripts/sync.cjs --check
+node test/build.cjs
+```
+
+Optional browser tests use Playwright and local Chrome. Run `node test/offline.cjs` with Playwright available to Node. All test fixtures are fictional and the browser context runs offline.
 
 ## 让回忆留在自己手里
 

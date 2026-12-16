@@ -1191,6 +1191,65 @@ body{background:radial-gradient(ellipse at 12% 26%,color-mix(in srgb,var(--blue)
 .moment .competition{overflow-wrap:anywhere}.game-banner{text-shadow:0 1px 5px #000;background-image:linear-gradient(#09122380,#0912239a),var(--stadium)}
 .mast-copy{text-shadow:0 2px 6px #0007}.sample-art .help{grid-column:1/-1}
 @media(max-width:720px){.panorama{background-position:70% 64%;background-image:linear-gradient(90deg,var(--night),color-mix(in srgb,var(--night) 74%,transparent) 48%,transparent 100%),var(--stadium)}.mast-stamp{display:none}.mast-copy h1{font-size:clamp(22px,6.6vw,32px)}}
+
+/* Compact, native language picker. Allow longer translations to wrap. */
+#language{font:600 14px/1.2 system-ui,sans-serif;appearance:auto;width:110px;min-height:37px;color:var(--ink);background:var(--night);border:1px solid var(--hair);border-radius:8px;padding:0 6px;cursor:pointer}
+.mast-copy,.mini-head>*{min-width:0}
+.mast-copy h1,.mini-head,.inner-head h1,.subheading,.modal-actions .button,.mast-totals{overflow-wrap:anywhere}
+.mast-totals,.mini-head,.subheading,.modal-actions,.modal-actions-group,.panel-heading{flex-wrap:wrap}
+.mast-totals span{white-space:nowrap}
+.mast-totals{row-gap:4px}
+:root:not(:lang(zh)) .mini-head small{letter-spacing:0}
+:root:not(:lang(zh)) .moment .competition{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+:root:not(:lang(zh)) .profile-actions{flex-wrap:wrap}
+:root:not(:lang(zh)) .modal-actions .button{white-space:normal;line-height:1.28}
+@media(max-width:850px){.sections{gap:16px}.headtools{gap:6px}}
+@media(max-width:720px){
+ #language{width:93px;font-size:13px}
+ .headtools .writegame b{display:none}.headtools .writegame{width:35px;padding:0}
+ .sections{gap:12px}
+ .mast-copy h1{font-size:clamp(22px,6.1vw,30px);letter-spacing:-.7px}
+}
+@media(max-width:530px){
+ .topline{flex-wrap:wrap;gap:0;padding:7px 0 0}
+ .headtools{order:-1;flex:0 0 100%;gap:7px}
+ .headtools #language{margin-right:auto;min-height:34px;width:109px}
+ .headtools .writegame{width:auto;padding:0 10px}.headtools .writegame b{display:inline}
+ .sections{flex:1;align-self:auto;justify-content:space-between;height:41px;gap:6px}
+ .sections a{font-size:clamp(12px,3.55vw,15px)}
+ .mast-totals span+span:before{margin:0 6px}
+ .mast-totals span{font-size:clamp(10px,2.95vw,12px)}
+ .mast-totals b{font-size:16px}
+ .shelf-heading,.inner-head,.shelf-tools{flex-wrap:wrap}
+ .modal-actions{gap:6px}.modal-actions .button{font-size:13px;padding:8px}
+ .recap-hero .stat span,.career span{white-space:normal;overflow-wrap:anywhere}
+ .mast-top{letter-spacing:1px}
+}
+
+
+.shelf-tools{flex-wrap:nowrap;gap:8px}
+.shelf-tools .album-search{flex:0 0 auto;min-width:0}
+.ink-name{flex-direction:column;justify-content:center;align-items:flex-start;gap:.45cqw;line-height:1.12}
+.ink-name strong{display:block;max-width:100%;line-height:1.18}
+.ink-name>small{margin:0;max-width:100%;font-size:5.35cqw;font-weight:600;opacity:.87}
+:root:not(:lang(zh)) .ink-ticket :is(b,time){font-size:5.65cqw}
+:root:not(:lang(zh)) .reverse-title{font-size:7.9cqw}
+:root:not(:lang(zh)) .reverse-record :is(b,span){font-size:5.45cqw}
+:root:not(:lang(zh)) .reverse-record strong{font-size:5.75cqw;white-space:normal;line-height:1.14;overflow-wrap:anywhere;max-height:13.6cqw}
+:root:not(:lang(zh)) .reverse-record div{padding:1.6cqw 0}
+:root:not(:lang(zh)) .reverse-more{font-size:5.4cqw}
+:root:not(:lang(zh)) .moment .competition{max-width:76px;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:auto;font-size:11px;padding:6px;flex-shrink:0}
+:root:not(:lang(zh)) .moment{gap:9px}
+.mast-copy h1{text-wrap:balance}
+@media(max-width:415px){
+ .shelf-tools .album-search input{width:clamp(96px,28vw,112px);padding-right:4px}
+ .shelf-heading h2{font-size:17px}
+ .shelf-tools .view-switch{padding:0 6px}
+ .shelf-heading{gap:5px}
+ .spothead h2{font-size:clamp(17px,5vw,21px)}
+ .spothead .open-profile{white-space:nowrap;flex-shrink:0;padding:0 8px}
+ :root:not(:lang(zh)) .moment .competition{max-width:70px}
+}
 </style>
 </head>
 <body>
@@ -1198,6 +1257,7 @@ body{background:radial-gradient(ellipse at 12% 26%,color-mix(in srgb,var(--blue)
   <header class="topbar"><div class="shell topline">
     <nav class="sections" aria-label="主导航"><a href="#album" data-tab="album">球员卡册</a><a href="#matches" data-tab="matches">比赛记录</a><a href="#recap" data-tab="recap">分享我的高光球员</a></nav>
     <div class="headtools">
+      <select id="language" aria-label="语言"><option value="zh" lang="zh-Hans">简体中文</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="pl" lang="pl">Polski</option></select>
       <button class="writegame" type="button" data-action="schedule" aria-label="记一场"><span aria-hidden="true">＋</span><b>记一场</b></button>
       <button type="button" class="more" data-action="about" aria-label="卡册选项" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="21" fill="currentColor"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></button>
     </div>
@@ -1211,21 +1271,484 @@ const albumData=/*FAN_ALBUM_DATA*/null;
 const clubConfig=albumData.club,diskPrefix=albumData.key,personalSeed=albumData.matches,sampleMatches=[],artwork={};
 "use strict";
 
+/* LOCALIZATION_START */
+'use strict'
+// Simplified Chinese keys → English, Spanish, Polish. Keep placeholders in all three.
+const messages={
+  "语言": ["Language", "Idioma", "Język"],
+  "记录亲眼看过的比赛和球员，翻看每一次现场的球员卡。": ["Collect cards for the players you saw live, match by match.", "Colecciona cromos de los jugadores que viste en directo, partido a partido.", "Zbieraj karty piłkarzy, których widzisz na żywo, mecz po meczu."],
+  "我的观赛记录": ["My matchdays", "Mis partidos", "Moje mecze"],
+  "跳到正文": ["Skip to content", "Ir al contenido", "Przejdź do treści"],
+  "主导航": ["Main navigation", "Navegación principal", "Menu główne"],
+  "球员卡册": ["Album", "Álbum", "Album"],
+  "比赛记录": ["Matches", "Partidos", "Mecze"],
+  "分享我的高光球员": ["Highlights", "Destacados", "Wyróżnienia"],
+  "记一场": ["Add match", "Añadir partido", "Dodaj mecz"],
+  "卡册选项": ["Album options", "Opciones del álbum", "Opcje albumu"],
+  "此浏览器当前无法读取或保存记录": ["This browser can’t load or save changes.", "Este navegador no puede leer ni guardar los cambios.", "Przeglądarka nie może odczytać ani zapisać zmian."],
+  "复古漫画": ["Retro", "Retro", "Retro"],
+  "水彩手绘": ["Watercolor", "Acuarela", "Akwarela"],
+  "热血日漫": ["Manga", "Manga", "Manga"],
+  "主场球衣": ["Home kit", "Local", "Domowy"],
+  "客场球衣": ["Away kit", "Visitante", "Wyjazdowy"],
+  "第三球衣": ["Third kit", "Tercera", "Trzeci"],
+  "门将球衣": ["Keeper kit", "Portero", "Bramkarski"],
+  "其他球衣": ["Other kit", "Otra", "Inny strój"],
+  "球衣待补": ["Kit unknown", "Sin datos", "Strój nieznany"],
+  "首发": ["Starter", "Titular", "Od początku"],
+  "替补登场": ["Sub", "Suplente", "Z ławki"],
+  "出场方式待补": ["Role unknown", "Sin dato", "Brak danych"],
+  "这一天的同一对阵已录过。请在比赛记录中打开那一场补录。": ["Match already saved. Open it in Matches to update it.", "Partido guardado. Ábrelo en Partidos para editarlo.", "Ten mecz już jest w albumie. Otwórz go w zakładce Mecze i edytuj."],
+  "「{0}」在本场已选过，请合并两条记录。": ["{0} is listed twice. Merge the two entries.", "{0} aparece dos veces. Une las fichas.", "{0} występuje dwa razy. Połącz wpisy."],
+  "现场场次": ["Matches attended", "Partidos en vivo", "Mecze na żywo"],
+  "不同球员": ["Players seen", "Jugadores vistos", "Piłkarze"],
+  "比赛卡片": ["Match cards", "Cromos", "Karty meczowe"],
+  "通用插画": ["Illustration", "Ilustración", "Ilustracja"],
+  "我的高光球员": ["My top players", "Mis destacados", "Moi faworyci"],
+  "我在现场见过的球员": ["Players I saw live", "Jugadores que vi en directo", "Z mojej kolekcji meczowej"],
+  "无法生成 PNG。": ["Couldn’t create PNG.", "No se pudo crear el PNG.", "Nie udało się utworzyć pliku PNG."],
+  "我的现场纪念卡": ["My matchday card", "Mi cromo del partido", "Moja karta meczowa"],
+  "本场球员纪念卡预览": ["Player card preview", "Vista previa del cromo", "Podgląd karty"],
+  "附上球员回忆摘录": ["Include a memory excerpt", "Incluir parte de mi recuerdo", "Dodaj fragment wspomnienia"],
+  "使用本场照片": ["Use match photo", "Usar foto del partido", "Użyj zdjęcia z meczu"],
+  "只导出上方预览。分享前请确认有权使用照片及文字，避开票码、座位和他人隐私。": ["Only the preview is exported. Check permissions and hide ticket codes, seats and private details before sharing.", "Solo se exporta la vista previa. Revisa los permisos y oculta códigos, asientos y datos privados.", "Zapiszesz tylko podgląd. Sprawdź prawa do zdjęć i tekstu. Ukryj kody biletów, miejsca i dane prywatne."],
+  "返回详情": ["Details", "Detalles", "Szczegóły"],
+  "正在生成纪念卡…": ["Creating card…", "Creando cromo…", "Tworzenie karty…"],
+  "球员纪念卡": ["Player-card", "Cromo", "Karta"],
+  "系统分享": ["Share", "Compartir", "Udostępnij"],
+  "保存 PNG": ["Save PNG", "Guardar PNG", "Zapisz PNG"],
+  "图片无法生成。若勾选了照片，请取消勾选或换用可预览的照片。": ["Couldn’t create image. Try without the photo or choose a different one.", "No se pudo crear la imagen. Prueba sin foto o elige otra.", "Nie udało się utworzyć obrazu. Spróbuj bez zdjęcia lub wybierz inne."],
+  "★  第一次见面": ["★ First time", "★ Primera vez", "★ Pierwszy raz"],
+  "★ 第{0}次": ["★ Match #{0}", "★ Partido {0}", "★ Mecz nr {0}"],
+  "初见于 {0} · 现场见过 {1} 场": ["First seen {0} · Matches attended  {1}", "Primera vez {0} · Partidos en vivo  {1}", "Pierwszy raz {0} · Mecze na żywo  {1}"],
+  "未收录球员": ["No players yet", "Sin jugadores", "Brak piłkarzy"],
+  "还没有比赛记录。": ["No matches yet.", "Aún no hay partidos.", "Nie ma jeszcze meczów."],
+  "查看": ["View", "Ver", "Zobacz"],
+  "没有找到球员": ["No players found", "Sin resultados", "Brak wyników"],
+  "可以试试球队名或球员名的一部分。": ["Try part of a player or team name.", "Prueba con parte del nombre del equipo o jugador.", "Wpisz fragment nazwy drużyny lub nazwiska."],
+  "比赛已收录，登场名单待补": ["Match saved. Add players.", "Partido guardado. Añade jugadores.", "Mecz zapisany. Dodaj piłkarzy."],
+  "打开已记录的比赛，加入实际登场的球员。": ["Open a match and add the players who took the field.", "Abre un partido y añade a quienes jugaron.", "Otwórz mecz i dodaj tych, którzy zagrali."],
+  "补录最近一场": ["Edit last match", "Editar último partido", "Edytuj ostatni mecz"],
+  "点亮第一位球员": ["Unlock your first player", "Consigue tu primer cromo", "Zdobądź pierwszą kartę"],
+  "记录一场现场比赛，加入实际登场的球员。": ["Log a match you attended and add the players who played.", "Registra un partido que viste en vivo y añade a quienes jugaron.", "Zapisz mecz z trybun i dodaj piłkarzy, którzy zagrali."],
+  "记录比赛": ["Add match", "Añadir partido", "Dodaj mecz"],
+  "球员卡册，可左右滑动或使用方向键": ["Player album. Swipe or use arrow keys.", "Álbum. Desliza o usa las flechas.", "Album. Przesuń palcem lub użyj strzałek."],
+  "上一位球员": ["Previous player", "Jugador anterior", "Poprzedni piłkarz"],
+  "下一位球员": ["Next player", "Siguiente jugador", "Następny piłkarz"],
+  "看卡背": ["Flip card", "Ver dorso", "Odwróć"],
+  "看正面": ["Show front", "Ver frente", "Pokaż przód"],
+  "查看{0}的逐场表现": ["Matches for {0}", "Partidos de {0}", "{0} · występy"],
+  "翻到{0}": ["Go to {0}", "Ir a {0}", "Przejdź do {0}"],
+  "没有找到比赛，试试其他关键词。": ["No matches found. Try another search.", "No hay partidos. Prueba otra búsqueda.", "Brak meczów. Spróbuj innego hasła."],
+  "这里还没有{0}的比赛。": ["No matches for {0} yet.", "Aún no hay partidos de {0}.", "Brak meczów drużyny {0}."],
+  "选出你在现场最难忘的几次表现。": ["Pick the performances you’ll always remember.", "Elige las actuaciones que nunca olvidarás.", "Wybierz występy, które zapadły Ci w pamięć."],
+  "选择年份": ["Choose year", "Elegir año", "Wybierz rok"],
+  "{0} 年数据": ["Stats for {0}", "Datos de {0}", "Statystyki za {0}"],
+  "{0} 年的现场": ["My {0} matchdays", "Mi año {0}", "Na trybunach w {0}"],
+  "挑选单场表现": ["Pick match cards", "Elige tus cromos", "Wybierz karty"],
+  "最多选 3 张 · 已选 {0} 张": ["{0} of 3 selected", "{0} de 3 elegidos", "Wybrano {0} z 3"],
+  "生成中…": ["Creating…", "Creando…", "Tworzenie…"],
+  "生成分享图": ["Make poster", "Crear póster", "Utwórz plakat"],
+  "收录球员后，就能挑选比赛卡分享。": ["Add players to share your match cards.", "Añade jugadores para compartir cromos.", "Dodaj piłkarzy, aby udostępnić karty."],
+  "关闭": ["Close", "Cerrar", "Zamknij"],
+  "未记录": ["Unknown", "Sin dato", "Brak danych"],
+  "（附件无法读取）": [" (file unavailable)", " (archivo no disponible)", " (plik niedostępny)"],
+  "浏览器无法预览，请下载原文件查看。": ["No preview. Download the original.", "Sin vista previa. Descarga el archivo.", "Brak podglądu. Pobierz oryginał."],
+  "我的高光球员分享图，含三个统计和选中的比赛卡": ["Top players, stats and selected cards", "Jugadores, cifras y cromos elegidos", "Wyróżnieni piłkarze, statystyki i karty"],
+  "下载 PNG": ["Download PNG", "Descargar PNG", "Pobierz PNG"],
+  "暂时无法生成分享图，请重试。": ["Couldn’t create poster. Try again.", "No se pudo crear el póster. Inténtalo otra vez.", "Nie udało się utworzyć plakatu. Spróbuj ponownie."],
+  "已选三张。取消其中一张后可换卡。": ["Three selected. Remove one to pick another.", "Ya tienes tres. Quita uno para elegir otro.", "Wybrano trzy karty. Odznacz jedną, aby dodać inną."],
+  "系统分享未完成，可以下载 PNG。": ["Sharing didn’t finish. Download the PNG instead.", "No se pudo compartir. Puedes descargar el PNG.", "Udostępnianie przerwane. Możesz pobrać PNG."],
+  "主场之夜": ["Home lights", "Noche en casa", "Wieczór u siebie"],
+  "主场": ["Home", "Local", "U siebie"],
+  "客场": ["Away", "Visitante", "Na wyjeździe"],
+  "两支球队都已填写。如需替换，请先清空其中一方。": ["Clear one team before replacing it.", "Borra un equipo antes de sustituirlo.", "Usuń jedną z drużyn, aby ją zastąpić."],
+  "切换到": ["Switch to ", "Cambiar a ", "Zmień widok na "],
+  "翻卡": ["Deck", "Mazo", "Talia"],
+  "卡墙": ["Grid", "Mosaico", "Siatka"],
+  "当前浏览器无法记住视图选择。": ["Couldn’t save this view.", "No se pudo guardar la vista.", "Nie udało się zapisać widoku."],
+  "上一页": ["Previous", "Anterior", "Wstecz"],
+  "下一页": ["Next", "Siguiente", "Dalej"],
+  "球衣": ["Shirt", "Camiseta", "Koszulka"],
+  "正脸插画": ["Portrait", "Retrato", "Portret"],
+  "见过 {0} 场": ["Live × {0}", "En vivo × {0}", "Na żywo × {0}"],
+  "现场档案": ["Match log", "Historial", "Historia"],
+  "最近": ["Latest", "Reciente", "Ostatnio"],
+  "初见": ["First", "Primera vez", "Pierwszy raz"],
+  "查看本场表现与回忆": ["View match and notes", "Ver partido y recuerdos", "Zobacz mecz i wspomnienia"],
+  "查看全部 {0} 场与回忆": ["All matches and notes ({0})", "Partidos y recuerdos ({0})", "Mecze i wspomnienia ({0})"],
+  "，查看逐场表现": [", view matches", ", ver partidos", ", zobacz mecze"],
+  "见过场次": ["Matches", "Partidos", "Mecze"],
+  "现场进球": ["Goals", "Goles", "Gole"],
+  "现场助攻": ["Assists", "Asistencias", "Asysty"],
+  "仅统计已填数据，+ 表示有场次待补，— 表示未记录。": ["Known totals only. + means partial data, — means unknown.", "Solo datos conocidos. + indica datos parciales y — falta de datos.", "Tylko znane dane. + oznacza niepełne dane, — brak danych."],
+  "和{0}一起": ["With {0}", "Con {0}", "Razem z {0}"],
+  "卡册已在其他页面更新，请刷新后再试。": ["Album changed in another tab. Reload and retry.", "El álbum cambió en otra pestaña. Recarga la página.", "Album zmieniono w innej karcie. Odśwież stronę."],
+  "保存失败，请检查存储空间": ["Save failed. Check free space.", "No se pudo guardar. Comprueba el espacio.", "Błąd zapisu. Sprawdź wolne miejsce."],
+  "默认球员卡画风": ["Default style", "Estilo predeterminado", "Domyślny styl kart"],
+  "本场球员卡画风": ["Match card style", "Estilo del partido", "Styl kart na ten mecz"],
+  "本场画风": ["Match style", "Estilo del partido", "Styl meczu"],
+  "现场照片": ["Match photo", "Foto del partido", "Zdjęcie z meczu"],
+  "本场共 {0} 张卡": ["Match cards · {0}", "Cromos del partido · {0}", "Karty meczowe · {0}"],
+  "{0}的卡面": ["Cover for {0}", "Portada de {0}", "Okładka · {0}"],
+  "取消": ["Cancel", "Cancelar", "Anuluj"],
+  "保存本场": ["Save match", "Guardar", "Zapisz"],
+  "恢复跟随卡册": ["Use album style", "Usar estilo del álbum", "Użyj stylu albumu"],
+  "跟随卡册 ·": ["Album ·", "Álbum ·", "Album ·"],
+  "这张卡保留现场照片，画风用于本场插画卡。导出照片仍需勾选。": ["This photo stays on the card. The style applies to illustrations. Opt in to export the photo.", "Esta foto se mantiene. El estilo se aplica a los dibujos. Marca la opción para exportar la foto.", "Zdjęcie zostaje na karcie. Styl dotyczy ilustracji. Eksport zdjęcia wymaga zaznaczenia opcji."],
+  "漫画形象为示意。你的照片保存在本机，分享时可另选。": ["Portraits are illustrative. Photos stay on this device unless you choose to share them.", "Los retratos son ilustrativos. Las fotos se guardan en este dispositivo hasta que decidas compartirlas.", "Portrety są poglądowe. Zdjęcia zostają na urządzeniu, dopóki nie zdecydujesz się ich udostępnić."],
+  "比赛或默认画风已在其他页面更改，请刷新后再试。": ["Match or style changed in another tab. Reload.", "Se modificó el partido o el estilo en otra pestaña. Recarga.", "Mecz lub styl zmieniono w innej karcie. Odśwież stronę."],
+  "本场画风未保存，请检查浏览器存储权限和剩余空间。": ["Style not saved. Check storage access and free space.", "No se guardó el estilo. Revisa los permisos y el espacio.", "Nie zapisano stylu. Sprawdź uprawnienia i wolne miejsce."],
+  "附件数量超过本版 ZIP 上限。": ["Too many files for this ZIP.", "Demasiados archivos para este ZIP.", "Za dużo plików do archiwum ZIP."],
+  "有附件无法读取，未生成不完整的备份。请先核对原文件。": ["Can’t read an attachment. Check the original before backing up.", "No se puede leer un archivo. Revisa el original antes de continuar.", "Nie można odczytać załącznika. Sprawdź oryginał przed utworzeniem kopii."],
+  "这本卡册已超过本版单个 ZIP 的 4 GiB 上限。": ["Album exceeds the 4 GiB ZIP limit.", "El álbum supera el límite de 4 GiB por ZIP.", "Rozmiar albumu przekracza limit 4 GiB na ZIP."],
+  "这个备份不完整或格式不符，请选择从本页导出的原始 ZIP 文件。": ["Invalid backup. Select the original ZIP from this album.", "Copia no válida. Elige el ZIP original del álbum.", "Nieprawidłowa kopia. Wybierz oryginalny ZIP z albumu."],
+  "备份与恢复": ["Backup & restore", "Copia y restauración", "Kopia i przywracanie"],
+  "我的卡册": ["My album", "Mi álbum", "Mój album"],
+  "我的卡册 · 当前浏览器": ["My album · This browser", "Mi álbum · Este navegador", "Mój album · Ta przeglądarka"],
+  "记录保存在当前浏览器。换机或清除浏览器数据前，请先保存备份。ZIP 含私人回忆和原始附件，未经加密，请妥善保管。": ["Changes stay in this browser. Back up before switching devices or clearing data. The ZIP contains unencrypted memories and original files. Keep it private.", "Los cambios se guardan en este navegador. Haz una copia antes de cambiar de dispositivo o borrar datos. El ZIP contiene recuerdos y archivos originales sin cifrar. Guárdalo en privado.", "Zmiany zostają w tej przeglądarce. Przed zmianą urządzenia lub usunięciem danych zrób kopię. ZIP zawiera prywatne wspomnienia i oryginalne pliki bez szyfrowania. Chroń go."],
+  "导出整本卡册": ["Export album", "Exportar álbum", "Eksportuj album"],
+  "解压后打开 index.html，就能离线翻看。原始照片和视频存放在 media 文件夹里。": ["Unzip and open index.html offline. Originals are in the media folder.", "Descomprime y abre index.html sin conexión. Los originales están en la carpeta media.", "Rozpakuj ZIP i otwórz index.html offline. Oryginały znajdziesz w folderze media."],
+  "先记录自己的第一场比赛，或从已有备份恢复。": ["Add a match or restore a backup.", "Añade un partido o restaura una copia.", "Dodaj mecz lub przywróć kopię."],
+  "生成 ZIP 备份": ["Create ZIP backup", "Crear copia ZIP", "Utwórz kopię ZIP"],
+  "从备份恢复": ["Restore a backup", "Restaurar una copia", "Przywróć kopię"],
+  "先预览，再确认导入。保留本机修改过的比赛。未编辑的预填场次可以从备份恢复。": ["Preview before importing. Local edits are kept. Unedited matches can be restored.", "Revisa antes de importar. Se conservan tus cambios locales y se pueden restaurar los partidos iniciales sin editar.", "Sprawdź podgląd przed importem. Zachowamy lokalne zmiany. Możesz odtworzyć nieedytowane mecze z kopii."],
+  "选择卡册备份": ["Choose a backup", "Elegir copia", "Wybierz kopię"],
+  "旧版记录": ["Old records", "Registros anteriores", "Starsze wpisy"],
+  "这些编辑未计入到场统计。可单独保存比赛和原始附件。": ["Excluded from totals. Save these matches and files separately.", "No cuentan en tus estadísticas. Puedes guardarlos por separado.", "Nie wliczamy ich do statystyk. Możesz zapisać je osobno."],
+  "导出旧版记录": ["Export old records", "Exportar anteriores", "Eksportuj starsze wpisy"],
+  "读取或保存失败，请检查文件和设备空间。现有记录未被覆盖。": ["Check the file and free space. Existing records are safe.", "Comprueba el archivo y el espacio disponible. Los registros siguen intactos.", "Sprawdź plik i wolne miejsce. Istniejące wpisy pozostały bez zmian."],
+  "备份文件无法识别，请重新选择原始 ZIP。": ["Unrecognized backup. Select the original ZIP.", "Copia no reconocida. Elige el ZIP original.", "Nieznany format. Wybierz oryginalny ZIP."],
+  "我的卡册还是空的。": ["Your album is empty.", "Tu álbum está vacío.", "Twój album jest pusty."],
+  "正在校验并打包": ["Packing", "Comprimiendo", "Pakowanie"],
+  "备份已生成": ["Backup ready", "Copia lista", "Kopia gotowa"],
+  "点下方按钮，把文件存到手机或电脑。": ["Save the file to your device below.", "Guarda el archivo en tu dispositivo.", "Zapisz plik na swoim urządzeniu."],
+  "观赛记录": ["Matchdays", "Partidos", "Mecze"],
+  "保存 ZIP 文件": ["Save ZIP", "Guardar ZIP", "Zapisz ZIP"],
+  "正在检查备份…": ["Checking backup…", "Comprobando copia…", "Sprawdzanie kopii…"],
+  "正在校验附件": ["Verifying files", "Verificando archivos", "Sprawdzanie plików"],
+  "将导入": ["To import", "Para importar", "Do importu"],
+  "其中包含 {0} 场尚未编辑的预填记录，将用备份中的内容恢复。": ["Restoring {0} unedited matches from backup.", "Se restaurarán {0} partidos sin editar.", "Liczba przywracanych meczów bez zmian: {0}."],
+  "已存在 {0} 场，导入时会跳过。": ["Already saved, skipped: {0}.", "Ya guardados, se omitirán: {0}.", "Pominięte, już zapisane: {0}."],
+  "没有需要新增的比赛。": ["No new matches.", "No hay partidos nuevos.", "Brak nowych meczów."],
+  "一并恢复外观": ["Restore theme too", "Restaurar también el tema", "Przywróć też wygląd"],
+  "确认导入我的卡册": ["Confirm import", "Confirmar importación", "Potwierdź import"],
+  "正在恢复卡册…": ["Restoring…", "Restaurando…", "Przywracanie…"],
+  "卡册已在其他窗口更新，请重新选择备份。": ["Album changed. Reselect backup.", "El álbum cambió. Vuelve a elegir la copia.", "Album został zmieniony. Wybierz kopię ponownie."],
+  "已恢复": ["Restored", "Restaurado", "Przywrócono"],
+  "回到球员索引": ["Back to players", "Volver a jugadores", "Wróć do listy"],
+  "球员索引": ["Player index", "Índice de jugadores", "Lista piłkarzy"],
+  "选填": ["Optional", "Opcional", "Opcjonalnie"],
+  "补录比赛": ["Edit match", "Editar partido", "Edytuj mecz"],
+  "又见{0}": ["Another match with {0}", "Otro partido de {0}", "Kolejny mecz · {0}"],
+  "我的卡册 · 比赛信息": ["My album · Match", "Mi álbum · Partido", "Mój album · Mecz"],
+  "主队": ["Home team", "Equipo local", "Gospodarze"],
+  "客队": ["Away team", "Visitante", "Goście"],
+  "观赛日期": ["Match date", "Fecha", "Data meczu"],
+  "球场": ["Stadium", "Estadio", "Stadion"],
+  "赛事": ["Competition", "Competición", "Rozgrywki"],
+  "例如 城际联赛": ["e.g. City League", "Ej. Liga local", "Np. liga miejska"],
+  "赛季": ["Season", "Temporada", "Sezon"],
+  "例如 2024/25": ["e.g. 2024/25", "Ej. 2024/25", "Np. 2024/25"],
+  "比分": ["Score", "Marcador", "Wynik"],
+  "主队进球": ["Home goals", "Goles locales", "Gole gospodarzy"],
+  "客队进球": ["Away goals", "Goles visitantes", "Gole gości"],
+  "那天的看台 · 座位、同行人和回忆": ["Seats, friends and memories", "Asientos, compañía y recuerdos", "Miejsca, znajomi i wspomnienia"],
+  "看台或座位": ["Stand or seat", "Grada o asiento", "Trybuna lub miejsce"],
+  "例如 南看台 7 排": ["South stand, row 7", "Grada sur, fila 7", "Trybuna południowa, rząd 7"],
+  "和谁一起": ["Who came along?", "¿Con quién fuiste?", "Z kim?"],
+  "整场比赛的回忆": ["Match memories", "Recuerdos del partido", "Wspomnienia z meczu"],
+  "进场时、散场后，或任何想记住的事": ["What do you want to remember?", "¿Qué quieres recordar?", "Co zostanie w Twojej pamięci?"],
+  "这段回忆会出现在本场所有球员的详情里。": ["Shown for every player in this match.", "Aparecerá en la ficha de cada jugador del partido.", "Widoczne przy każdym piłkarzu z tego meczu."],
+  "下一步 · 选球员": ["Next · Players", "Siguiente · Jugadores", "Dalej · Piłkarze"],
+  "请选择": ["Select", "Elige", "Wybierz"],
+  "移除附件": ["Remove file", "Quitar archivo", "Usuń plik"],
+  "登场球员": ["Player", "Jugador", "Piłkarz"],
+  "移除球员": ["Remove player", "Quitar jugador", "Usuń piłkarza"],
+  "球员姓名": ["Player name", "Nombre", "Imię i nazwisko"],
+  "本场球队": ["Team", "Equipo", "Drużyna"],
+  "出场方式": ["Role", "Participación", "Występ"],
+  "当场球衣": ["Match kit", "Equipación", "Strój"],
+  "球衣名称": ["Kit name", "Nombre de equipación", "Nazwa stroju"],
+  "进球": ["Goals", "Goles", "Gole"],
+  "助攻": ["Assists", "Asistencias", "Asysty"],
+  "球衣号码": ["Shirt number", "Dorsal", "Numer"],
+  "照片、实况与短视频": ["Photos, Live Photos and videos", "Fotos, Live Photos y vídeos", "Zdjęcia, Live Photos i filmy"],
+  "我的现场回忆": ["My memories", "Mis recuerdos", "Moje wspomnienia"],
+  "记下这个球员让你印象最深的时刻": ["What moment stood out for you?", "¿Qué momento recuerdas de este jugador?", "Który moment z tym piłkarzem zapadł Ci w pamięć?"],
+  "添加照片或视频": ["Add photos or videos", "Añadir fotos o vídeos", "Dodaj zdjęcia lub filmy"],
+  "用第一张现场照片做本场卡面": ["Use the first photo as the cover", "Usar la primera foto como portada", "Użyj pierwszego zdjęcia jako okładki"],
+  "不勾选就保留插画，照片仍会出现在回忆里。实况请同时选照片和配套视频，同名文件会组合回看。": ["Leave unchecked to keep the illustration. Photos stay in your memories. For Live Photos, select the image and video with matching filenames.", "Sin marcar, se conserva la ilustración y las fotos quedan en los recuerdos. Para Live Photos, elige la imagen y el vídeo con el mismo nombre.", "Bez zaznaczenia pozostanie ilustracja, a zdjęcia trafią do wspomnień. Dla Live Photos wybierz zdjęcie i film o tej samej nazwie."],
+  "我和{0}": ["My memories · {0}", "Mis recuerdos · {0}", "Moje wspomnienia · {0}"],
+  "保存回忆": ["Save memory", "Guardar recuerdo", "Zapisz wspomnienie"],
+  "选择已收录球员": ["Choose from album", "Elegir del álbum", "Wybierz z albumu"],
+  "补录登场球员": ["Edit players", "Editar jugadores", "Edytuj piłkarzy"],
+  "选择登场球员": ["Add players", "Añadir jugadores", "Dodaj piłkarzy"],
+  "我的卡册 · 球员与表现": ["My album · Players", "Mi álbum · Jugadores", "Mój album · Piłkarze"],
+  "只加入实际登场的球员，按他当场穿的球衣填写。进球和助攻可留空。": ["Add only players who played. Use the kit worn that day. Goals and assists can be left blank.", "Añade solo a quienes jugaron con la equipación que llevaron. Puedes dejar goles y asistencias en blanco.", "Dodaj tylko tych, którzy zagrali, i ich stroje z tego meczu. Gole i asysty można zostawić puste."],
+  "添加球员": ["Add player", "Añadir jugador", "Dodaj piłkarza"],
+  "从卡册加入": ["From album", "Del álbum", "Z albumu"],
+  "返回比赛信息": ["Back to match", "Volver al partido", "Wróć do meczu"],
+  "保存比赛": ["Save match", "Guardar partido", "Zapisz mecz"],
+  "这两队里你见过的球员": ["Players you’ve seen on these teams", "Jugadores que ya viste en estos equipos", "Znani Ci piłkarze tych drużyn"],
+  "附件只支持照片和视频文件。": ["Photos and videos only.", "Solo fotos y vídeos.", "Tylko zdjęcia i filmy."],
+  "请填写双方球队。": ["Enter both teams.", "Indica ambos equipos.", "Wpisz obie drużyny."],
+  "请选择已到场观看的比赛日期。": ["Choose a date you attended.", "Elige la fecha de un partido al que asististe.", "Wybierz datę meczu z trybun."],
+  "主队和客队需要是不同球队。": ["Choose two different teams.", "Elige dos equipos distintos.", "Wybierz dwie różne drużyny."],
+  "请填写双方比分，或将比分都留空。": ["Enter both scores or neither.", "Indica ambos marcadores o deja los dos en blanco.", "Podaj oba wyniki lub zostaw oba pola puste."],
+  "这一天的同一对阵已录过。请打开那一场补录。": ["Match already saved. Open it to edit.", "Este partido ya existe. Ábrelo para editarlo.", "Ten mecz już istnieje. Otwórz go do edycji."],
+  "已找到同一场比赛。保存时会更新原卡。": ["Match found. Saving will update the same cards.", "Partido encontrado. Se actualizarán los cromos originales.", "Mecz znaleziony. Zapis zaktualizuje istniejące karty."],
+  "请填写每位球员的姓名、球队、出场方式和球衣。": ["Enter each player’s name, team, role and kit.", "Completa nombre, equipo, participación y equipación.", "Uzupełnij nazwisko, drużynę, występ i strój każdego piłkarza."],
+  "保存中…": ["Saving…", "Guardando…", "Zapisywanie…"],
+  "这场比赛在另一个页面更新了。请重新打开该场比赛再补录。": ["Match changed in another tab. Reopen to edit.", "Partido modificado en otra pestaña. Vuelve a abrirlo.", "Mecz zmieniono w innej karcie. Otwórz ponownie."],
+  "这次未能保存。请检查浏览器的存储权限和剩余空间。": ["Save failed. Check permissions and free space.", "Error al guardar. Comprueba permisos y espacio.", "Nie udało się zapisać. Sprawdź uprawnienia i wolne miejsce."],
+  "暂时无法保存。": ["Can’t save right now.", "No se puede guardar.", "Nie można teraz zapisać."],
+  "已更新比赛": ["Match updated", "Partido actualizado", "Mecz zaktualizowany"],
+  "比赛已保存": ["Match saved", "Partido guardado", "Mecz zapisany"],
+  "现场收藏": ["Matchday collection", "Colección de partidos", "Kolekcja z trybun"],
+  "我的现场": ["Matchdays", "En la grada", "Z trybun"],
+  "搜索球员": ["Find player", "Buscar", "Szukaj"],
+  "最近的现场": ["Recent matches", "Últimos partidos", "Ostatnie mecze"],
+  "全部比赛 ›": ["All matches ›", "Ver todos ›", "Wszystkie ›"],
+  "球员详情": ["Profile", "Ver ficha", "Profil"],
+  "卡片画风": ["Card style", "Estilo", "Styl karty"],
+  "封面场次": ["Cover", "Portada", "Okładka"],
+  "逐场表现": ["Appearances", "Actuaciones", "Występy"],
+  "点开添加照片或视频": ["Tap to add photos or videos", "Añade fotos o vídeos", "Dodaj zdjęcia lub filmy"],
+  "待补": ["TBC", "Pend.", "Brak"],
+  "本场卡片已换为": ["Match style · ", "Estilo · ", "Styl meczu · "],
+  "请刷新后重试，或检查本机存储权限。": ["Reload or check storage permissions.", "Recarga o revisa los permisos de almacenamiento.", "Odśwież stronę lub sprawdź uprawnienia do zapisu."],
+  "查看三种卡片画风": ["See all three styles", "Ver los tres estilos", "Porównaj trzy style"],
+  "三种卡片画风": ["Three card styles", "Tres estilos", "Trzy style kart"],
+  "卡面采用风格化插画，可在单场回忆里换上自己的照片。": ["Replace an illustration with a photo in your match memories.", "Puedes cambiar una ilustración por tu foto en los recuerdos del partido.", "We wspomnieniach z meczu możesz zastąpić ilustrację własnym zdjęciem."],
+  "补录登场球员后即可对比画风。": ["Add players to compare styles.", "Añade jugadores para comparar estilos.", "Dodaj piłkarzy, aby porównać style."],
+  "返回": ["Back", "Volver", "Wróć"],
+  "到场 {0} 场": ["Attended · {0}", "En vivo · {0}", "Na żywo · {0}"],
+  "查找比赛": ["Find a match", "Buscar partido", "Znajdź mecz"],
+  "搜索比赛、球员、球场或回忆": ["Search matches, players, stadiums or notes", "Busca partidos, jugadores, estadios o recuerdos", "Szukaj meczów, piłkarzy, stadionów lub wspomnień"],
+  "比赛列表": ["Match list", "Lista de partidos", "Lista meczów"],
+  "现场 {0} 人": ["Attendance · {0}", "Asistencia · {0}", "Widzowie · {0}"],
+  "赛况来源": ["Match sources", "Fuentes", "Źródła"],
+  "只统计实际登场的球员。未核实的数据留空，后续手动补录仅存于本机。": ["Only players who took the field count. Unknowns stay blank. Edits are saved locally.", "Solo cuentan los que jugaron. Los datos no confirmados quedan en blanco. Los cambios se guardan en este dispositivo.", "Liczą się tylko piłkarze, którzy zagrali. Nieznane dane pozostają puste. Zmiany zapisują się lokalnie."],
+  "现场记录": ["Match report", "Ficha del partido", "Relacja z meczu"],
+  "现场笔记": ["Notes", "Notas", "Notatki"],
+  "已收录的登场球员": ["Players recorded", "Jugadores registrados", "Zapisani piłkarze"],
+  "完成": ["Done", "Listo", "Gotowe"],
+  "该队尚无已收录球员，可点「补录比赛」添加。": ["No players yet. Use Edit match to add them.", "Sin jugadores. Usa Editar partido para añadirlos.", "Brak piłkarzy. Wybierz Edytuj mecz, aby ich dodać."],
+  "逐场切换": ["Switch match", "Cambiar partido", "Zmień mecz"],
+  "现场回忆": ["Memories", "Recuerdos", "Wspomnienia"],
+  "编辑回忆": ["Edit memory", "Editar recuerdo", "Edytuj wspomnienie"],
+  "加照片或视频": ["Add media", "Añadir foto o vídeo", "Dodaj zdjęcie lub film"],
+  "把那一刻留在这场比赛里。 支持照片、实况照片的配套视频和短片。": ["Keep that moment here. Add photos, videos or both parts of a Live Photo.", "Guarda ese momento. Añade fotos, vídeos o ambos archivos de una Live Photo.", "Zachowaj tę chwilę. Dodaj zdjęcia, filmy lub oba pliki Live Photo."],
+  "★ 已是封面 · 取消": ["★ Unpin cover", "★ Quitar portada", "★ Odepnij okładkę"],
+  "☆ 设为球员卡封面": ["☆ Set as cover", "☆ Usar de portada", "☆ Ustaw okładkę"],
+  "本场阵容与来源 ›": ["Lineup & sources ›", "Alineación y fuentes ›", "Skład i źródła ›"],
+  "补录表现": ["Edit stats", "Editar datos", "Edytuj dane"],
+  "再记一场": ["Add match", "Otro partido", "Dodaj mecz"],
+  "生成纪念卡": ["Make card", "Crear cromo", "Utwórz kartę"],
+  "◎ 实况 · 播放": ["◎ Play Live Photo", "◎ Ver Live Photo", "◎ Odtwórz Live Photo"],
+  "◎ 看照片": ["◎ View photo", "◎ Ver foto", "◎ Zobacz zdjęcie"],
+  "无法播放 · 可下载原片": ["Can’t play · Download file", "No se reproduce · Descargar", "Błąd odtwarzania · Pobierz plik"],
+  "暂不支持，请下载原片": ["Unsupported. Download file.", "Formato no compatible. Descarga el archivo.", "Pobierz plik. Nieobsługiwany format."],
+  "球迷卡册生成器 · 离线版": ["Football album maker · Offline", "Crea tu álbum de fútbol · Sin conexión", "Kreator albumu kibica · Offline"],
+  "做一本自己的球迷卡册": ["Build your football album", "Crea tu álbum de fútbol", "Stwórz swój album kibica"],
+  "从看过的比赛开始，收藏你在现场见过的每一位球员。": ["Collect a card for every player you’ve seen from the stands.", "Colecciona un cromo de cada jugador que has visto desde la grada.", "Zbieraj karty piłkarzy, których grę pamiętasz z trybun."],
+  "让 AI 整理比赛": ["Ask AI to find your matches", "Busca tus partidos con IA", "Odszukaj mecze z pomocą AI"],
+  "写下你记得的对阵、年份或比分。复制问题，发给能查比赛资料的 AI。": ["Enter the teams, year or score you remember. Copy the prompt to an AI that can check match reports.", "Escribe los equipos, el año o el marcador que recuerdes. Copia la solicitud a una IA que pueda consultar las crónicas.", "Wpisz drużyny, rok lub wynik. Skopiuj polecenie do narzędzia AI, które może sprawdzić relacje z meczów."],
+  "我的主队": ["My team", "Mi equipo", "Moja drużyna"],
+  "你支持的球队": ["Team you support", "El equipo al que animas", "Komu kibicujesz?"],
+  "我去现场看过的比赛": ["Matches I attended", "Partidos a los que asistí", "Moje mecze na stadionie"],
+  "一场写一行。记不住准确日期也没关系。": ["One per line. Approximate dates are fine.", "Un partido por línea. Basta una fecha aproximada.", "Każdy mecz w osobnym wierszu. Data może być przybliżona."],
+  "复制问题给 AI": ["Copy prompt for AI", "Copiar para la IA", "Skopiuj polecenie dla AI"],
+  "只填比赛线索，票码、座位和私人照片请自己保管。": ["Leave out ticket codes, seat numbers and private photos.", "No incluyas códigos de entradas, asientos ni fotos privadas.", "Pomiń kody biletów, numery miejsc i prywatne zdjęcia."],
+  "查看或手动复制问题": ["View or copy manually", "Ver o copiar a mano", "Pokaż lub skopiuj ręcznie"],
+  "给 AI 的问题": ["AI prompt", "Solicitud para la IA", "Polecenie dla AI"],
+  "生成我的卡册": ["Create my album", "Crear mi álbum", "Utwórz mój album"],
+  "核对 AI 的回答，粘贴它给出的整段 JSON。文件在本机生成，可以离线打开。": ["Check the results and paste the full JSON here. Your album is built on this device and opens offline.", "Revisa los datos y pega el JSON completo. El álbum se crea en tu dispositivo y funciona sin conexión.", "Sprawdź dane i wklej cały JSON. Album powstaje na tym urządzeniu i działa offline."],
+  "比赛资料": ["Match data", "Datos de los partidos", "Dane meczów"],
+  "填入两场虚构比赛": ["Try two fictional matches", "Probar dos partidos ficticios", "Wstaw dwa fikcyjne mecze"],
+  "下载我的卡册 HTML ↓": ["Download HTML album ↓", "Descargar álbum HTML ↓", "Pobierz album HTML ↓"],
+  "生成器不联网查比赛。卡面使用通用漫画形象，照片和视频可在打开卡册后添加。": ["This tool doesn’t fetch results. Cards use original illustrations. Add photos and videos once you open the album.", "El generador no busca resultados. Las ilustraciones son genéricas. Añade fotos y vídeos al abrir el álbum.", "Kreator nie pobiera wyników. Portrety są poglądowe. Po otwarciu albumu możesz dodać zdjęcia i filmy."],
+  "用浏览器打开下载的 HTML。文件包含初始记录，后续修改只保存在当前浏览器。换机前请在卡册的「… → 备份与恢复」里导出 ZIP。": ["Open the downloaded HTML in a browser. Edits stay in that browser. Before changing devices, export a ZIP under … → Backup & restore.", "Abre el HTML en un navegador. Los cambios se guardan en ese navegador. Antes de cambiar de dispositivo, exporta un ZIP desde … → Copia y restauración.", "Otwórz pobrany HTML w przeglądarce. Zmiany zostaną w tej przeglądarce. Przed zmianą urządzenia wyeksportuj ZIP w menu … → Kopia i przywracanie."],
+  "更新后请重新复制问题。": ["Copy again after editing.", "Vuelve a copiar tras editar.", "Po zmianach skopiuj ponownie."],
+  "先填上主队和现场比赛。": ["Enter your team and matches first.", "Primero indica tu equipo y los partidos.", "Najpierw wpisz drużynę i mecze."],
+  "已复制，粘贴到 AI 对话里即可。": ["Copied. Paste into your AI chat.", "Copiado. Pégalo en el chat de la IA.", "Skopiowano. Wklej w rozmowie z AI."],
+  "已选中问题，请手动复制。": ["Prompt selected. Copy it manually.", "Texto seleccionado. Cópialo manualmente.", "Tekst zaznaczony. Skopiuj go ręcznie."],
+  "用虚构比赛替换现在输入的资料？": ["Replace current data with sample matches?", "¿Sustituir los datos por partidos ficticios?", "Zastąpić dane fikcyjnymi meczami?"],
+  "虚构示例含 2 场、5 位球员、7 张比赛卡。": ["Fictional example · 2 matches, 5 players, 7 cards.", "Ejemplo ficticio · 2 partidos, 5 jugadores y 7 cromos.", "Fikcyjny przykład · 2 mecze, 5 piłkarzy, 7 kart."],
+  "请先粘贴比赛资料，或填入虚构比赛。": ["Paste match data or try the example.", "Pega los datos o prueba el ejemplo.", "Wklej dane lub wypróbuj przykład."],
+  "我的球迷卡册": ["My-album", "Mi-álbum", "Mój-album"],
+  "已生成 · 比赛 / 球员 / 卡片 {0}。请到下载列表查看。": ["Matches · players · cards: {0}. See downloads.", "Partidos · jugadores · cromos: {0}. Revisa las descargas.", "Mecze · piłkarze · karty: {0}. Sprawdź pobrane pliki."],
+  "JSON 不完整。请只粘贴 AI 回复中从第一个 { 到最后一个 } 的资料。": ["Invalid JSON. Paste everything from the first { to the last }.", "JSON no válido. Pega todo desde la primera { hasta la última }.", "Błędny JSON. Wklej tekst od pierwszego { do ostatniego }."],
+  "虚构示例": ["Fictional demo", "Ejemplo ficticio", "Fikcyjny przykład"],
+  "应为文字": ["must be text", "debe ser texto", "wymaga tekstu"],
+  "不能为空或过长": ["is missing or too long", "falta o es demasiado largo", "brak wartości lub za długi tekst"],
+  "请填 0 到 99 的整数，未知留空": ["use 0–99 or leave blank", "usa 0–99 o deja en blanco", "wpisz 0–99 lub zostaw puste"],
+  "无法识别，请使用": ["use", "usa", "wybierz"],
+  "的 ID 请使用 ASCII 字母、数字、横线或下划线": ["use ASCII letters, numbers, - or _ for ID", "usa letras ASCII, números, - o _ en el ID", "ID może zawierać litery ASCII, cyfry, - lub _"],
+  "颜色请用六位色值，例如 #922236": ["Use hex colors like #922236", "Usa valores como #922236", "Użyj koloru w formacie #922236"],
+  "请提供含 team 和 matches 的 JSON 对象": ["Provide JSON with team and matches", "Se necesita JSON con team y matches", "Wklej JSON z polami team i matches"],
+  "球队别称": ["Team alias", "Alias del equipo", "Inna nazwa drużyny"],
+  "主队缩写": ["Team code", "Siglas", "Skrót drużyny"],
+  "colors 请提供主色、辅色，可选亮色": ["colors needs two colors and an optional accent", "colors requiere dos colores y un acento opcional", "colors wymaga dwóch kolorów i opcjonalnego akcentu"],
+  "城市": ["City", "Ciudad", "Miasto"],
+  "请至少提供一场确定到场的比赛": ["Add at least one match you attended", "Añade al menos un partido al que asististe", "Dodaj co najmniej jeden mecz z trybun"],
+  "本地图片请使用脚本版生成，或先移除图片路径，到卡册里添加照片。": ["Use the CLI for local images or remove image paths and add photos in the album.", "Usa el script para imágenes locales o quita las rutas y añade fotos en el álbum.", "Dla plików lokalnych użyj skryptu lub usuń ścieżki i dodaj zdjęcia w albumie."],
+  "图片路径": ["Image path", "Ruta de imagen", "Ścieżka obrazu"],
+  "有冲突，请核实后保留一个值": ["conflicting values, keep one", "valores en conflicto, elige uno", "sprzeczne wartości, wybierz jedną"],
+  "第 {0} 场": ["Match {0} ", "Partido {0} ", "Mecz {0} "],
+  "应为对象": ["must be an object", "debe ser un objeto", "wymagany obiekt"],
+  "未到场，已排除": ["not attended, excluded", "sin asistencia, excluido", "pominięto, bez udziału"],
+  "的 attended 请用 true 或 false": ["attended must be true or false", "attended debe ser true o false", "attended wymaga true lub false"],
+  "日期": ["Date", "Fecha", "Data"],
+  "需要有效的比赛日期 YYYY-MM-DD": ["use a valid date YYYY-MM-DD", "usa una fecha válida YYYY-MM-DD", "wpisz datę w formacie YYYY-MM-DD"],
+  "主场队": ["Home team", "Local", "Gospodarze"],
+  "客场队": ["Away team", "Visitante", "Goście"],
+  "主客队不能相同": ["teams must differ", "equipos distintos", "drużyny muszą się różnić"],
+  "比分采用 [主场进球,客场进球]": ["use [home goals, away goals]", "usa [goles locales, goles visitantes]", "wpisz [gole gospodarzy, gole gości]"],
+  "主场进球": ["Home goals", "Goles locales", "Gole gospodarzy"],
+  "客场进球": ["Away goals", "Goles visitantes", "Gole gości"],
+  "比赛回忆": ["Notes", "Recuerdo", "Wspomnienia"],
+  "画风": ["Style", "Estilo", "Styl"],
+  "比分需要同时填两队或都留空": ["both scores or neither", "ambos marcadores o ninguno", "oba wyniki lub żaden"],
+  "与已有比赛合并": ["merged with an existing match", "unido a otro partido", "połączono z istniejącym meczem"],
+  "比赛标识冲突，请核对对阵": ["Match ID conflict. Check teams.", "Conflicto de ID. Revisa los equipos.", "Konflikt ID meczu. Sprawdź drużyny."],
+  "的 sources 应为列表": ["sources must be an array", "sources debe ser una lista", "sources musi być tablicą"],
+  "来源仅接受公开 HTTPS 页面": ["only public HTTPS sources", "solo fuentes HTTPS públicas", "tylko publiczne źródła HTTPS"],
+  "来源名称": ["Source", "Fuente", "Źródło"],
+  "的 players 应为列表": ["players must be an array", "players debe ser una lista", "players musi być tablicą"],
+  "球员应为对象": ["use an object for each player", "cada jugador debe ser un objeto", "każdy gracz musi być obiektem"],
+  "已跳过未登场球员": ["unused player skipped", "jugador sin minutos omitido", "pominięto piłkarza bez występu"],
+  "的 played 请用 true 或 false": ["played must be true or false", "played debe ser true o false", "played wymaga true lub false"],
+  "请先确认实际登场，替补登场填 substitute，未上场填 unused": ["use substitute if fielded or unused otherwise", "usa substitute si jugó o unused si no", "użyj substitute po wejściu na boisko lub unused"],
+  "所属球队": ["Team", "Equipo", "Drużyna"],
+  "缺少明确主客队 side": ["set side to home or away", "indica side como home o away", "ustaw side na home lub away"],
+  "的 ID 有时省略、有时填写，请统一身份": ["use a consistent player ID", "usa un ID de jugador estable", "użyj tego samego ID piłkarza"],
+  "同一球员 ID 对应不同姓名，请统一": ["Conflicting names for the same ID", "Nombres distintos para el mismo ID", "Różne nazwiska dla tego samego ID"],
+  "卡面名": ["Card name", "Nombre del cromo", "Napis na karcie"],
+  "球衣版本": ["Kit", "Equipación", "Strój"],
+  "球衣备注": ["Kit notes", "Notas de equipación", "Opis stroju"],
+  "号码": ["Number", "Dorsal", "Numer"],
+  "需要填写 kitNote": ["add kitNote", "añade kitNote", "dodaj kitNote"],
+  "的 art 应为文件名或画风映射": ["use a filename or style map for art", "art debe ser un archivo o mapa de estilos", "art wymaga nazwy pliku lub mapy stylów"],
+  "不支持的插画类型": ["Unsupported style", "Estilo no admitido", "Nieobsługiwany styl"],
+  "的插画有冲突": ["conflicting illustrations", "ilustraciones incompatibles", "sprzeczne ilustracje"],
+  "的 look 请用对象，beard 请填 true 或 false": ["look must be an object, beard true or false", "look debe ser un objeto y beard true o false", "look musi być obiektem, beard true lub false"],
+  "发型": ["Hair", "Pelo", "Fryzura"],
+  "的形象参数不一致": ["conflicting looks", "aspecto incompatible", "niespójny wygląd"],
+  "没有已确认到场的比赛": ["No confirmed matches", "No hay partidos confirmados", "Brak potwierdzonych meczów"],
+  "登场名单待补，已保留比赛": ["match kept without lineup", "partido guardado sin alineación", "mecz zapisany bez składu"],
+  "没有外部来源，按提供记录展示": ["using supplied data only", "solo datos aportados", "tylko podane dane"],
+  "同一队首发超过 11 人": ["too many starters", "más de once titulares", "ponad 11 graczy w pierwszym składzie"],
+  "球员进球合计超过球队比分": ["player goals exceed team score", "los goles superan el marcador", "więcej bramek niż w wyniku"],
+  "插画请使用输入目录下的相对路径": ["Use relative art paths in the input folder", "Usa rutas relativas en la carpeta de datos", "Użyj względnych ścieżek do ilustracji w folderze z danymi"],
+  "插画须位于输入文件目录内": ["Keep images in the input folder", "Guarda las imágenes en la carpeta de datos", "Umieść obrazy w folderze z danymi"],
+  "单张插画请控制在 5 MB 内": ["5 MB maximum per image", "Máximo 5 MB por imagen", "Maksymalnie 5 MB na obraz"],
+  "插画仅支持 PNG、JPEG、WebP": ["PNG, JPEG or WebP only", "Solo PNG, JPEG o WebP", "Tylko PNG, JPEG lub WebP"],
+  "比赛 / 球员 / 卡片": ["Matches / players / cards", "Partidos / jugadores / cromos", "Mecze / piłkarze / karty"],
+  "胜": ["W", "G", "W"],
+  "负": ["L", "P", "P"],
+  "平": ["D", "E", "R"],
+  "请提供语言 zh、en、es 或 pl": ["Choose zh, en, es or pl", "Elige zh, en, es o pl", "Wybierz zh, en, es lub pl"],
+  "卡册模板不完整": ["Incomplete album template", "Plantilla incompleta", "Niekompletny szablon"],
+  "生成器": ["Generator", "Generador", "Kreator"],
+  "球队": ["Team", "Equipo", "Drużyna"],
+  "示例": ["Example", "Ejemplo", "Przykład"],
+  "现场见过 {0} 场": ["Live appearances · {0}", "En directo · {0}", "Na żywo · {0}"],
+  "比赛卡片示例": ["Fictional match cards", "Cromos ficticios", "Fikcyjne karty"],
+  "比赛数据": ["Match data", "Datos", "Dane"],
+}
+// The same language tables are bundled into each offline file by scripts/sync.cjs.
+function languageOf(value){
+  const key=String(value||'').toLowerCase().split(/[-_]/)[0]
+  return ['zh','en','es','pl'].includes(key)?key:''
+}
+function translate(lang,key,...values){
+  const index=['en','es','pl'].indexOf(lang)
+  const label=index<0?key:(messages[key]?.[index]??key)
+  return label.replace(/\{(\d+)\}/g,(_,n)=>String(values[n]))
+}
+const pluralRules=Object.create(null)
+function quantity(lang,n,kind,wordOnly=false){
+  const rules=pluralRules[lang]??=new Intl.PluralRules(lang)
+  const forms={
+    match:['场比赛','match|matches','partido|partidos','mecz|mecze|meczów'],
+    player:['位球员','player|players','jugador|jugadores','piłkarz|piłkarzy|piłkarzy'],
+    card:['张卡片','card|cards','cromo|cromos','karta|karty|kart'],
+    file:['个附件','file|files','archivo|archivos','plik|pliki|plików'],
+    goal:['进球','goal|goals','gol|goles','gol|gole|goli'],
+    assist:['助攻','assist|assists','asistencia|asistencias','asysta|asysty|asyst']
+  }
+  const opts=forms[kind][['zh','en','es','pl'].indexOf(lang)].split('|')
+  const rule=rules.select(Number(n))
+  const word=opts[rule==='one'?0:rule==='few'?1:opts.length-1]
+  return wordOnly?word:n+' '+word
+}
+// Only bind fixed labels present on first load. Never translate user data or rendered HTML.
+function setupLanguage(initial,key,scope,change){
+  const select=document.querySelector('#language')
+  let saved=''
+  try{saved=localStorage.getItem(key)}catch{}
+  const requested=languageOf(new URLSearchParams(location.search).get('lang'))
+  let current=requested||languageOf(saved)||languageOf(initial)||languageOf(navigator.language)||'en'
+  const bindings=[]
+  const bind=(node,field)=>{
+    const original=node[field], text=original?.trim()
+    if(text&&Object.hasOwn(messages,text))bindings.push(()=>{node[field]=original.replace(text,()=>translate(current,text))})
+  }
+  for(const root of document.querySelectorAll(scope)){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+    while(walker.nextNode())bind(walker.currentNode,'nodeValue')
+    for(const element of [root,...root.querySelectorAll('[placeholder],[aria-label]')]){
+      for(const field of ['placeholder','aria-label'])if(element.hasAttribute(field))bind(element.getAttributeNode(field),'value')
+    }
+  }
+  function apply(){
+    document.documentElement.lang=current==='zh'?'zh-Hans':current
+    select.value=current
+    select.setAttribute('aria-label',translate(current,'语言'))
+    for(const update of bindings)update()
+  }
+  apply()
+  select.addEventListener('change',()=>{
+    current=languageOf(select.value)||'en'
+    try{localStorage.setItem(key,current)}catch{}
+    if(requested)try{const url=new URL(location.href);url.searchParams.set('lang',current);history.replaceState(null,'',url)}catch{}
+    apply()
+    change(current)
+  })
+  return current
+}
+/* LOCALIZATION_END */
+let lang=setupLanguage(albumData.language,diskPrefix+'.language','.topbar,.skip,.storage-warning',next=>{
+  const query=document.querySelector('#match-search')?.value
+  lang=next
+  cancelShareGeneration()
+  setupClub()
+  refresh()
+  if(query){document.querySelector('#match-search').value=query;filterMatches()}
+})
+const tr=(key,...args)=>translate(lang,key,...args)
+const qty=(value,kind,wordOnly=false)=>quantity(lang,value,kind,wordOnly)
+const langCode=()=>lang==='en'?'en-GB':lang
+const shortStat=kind=>({zh:['球','助'],en:['G','A'],es:['G','A'],pl:['G','A']})[lang][kind==='goal'?0:1]
+const monthLabel=month=>lang==='zh'?Number(month)+' 月':new Intl.DateTimeFormat(langCode(),{month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2020,Number(month)-1,1)))
+
 const storageKey = diskPrefix+".v1";
-const artStyles = {retro:"复古漫画", watercolor:"水彩手绘", manga:"热血日漫"};
-const validArtStyle = id => typeof id === "string" && Object.hasOwn(artStyles,id);
+const artStyles=()=>({retro:tr("复古漫画"), watercolor:tr("水彩手绘"), manga:tr("热血日漫")});
+const validArtStyle = id => typeof id === "string" && Object.hasOwn(artStyles(),id);
 const artStyleFor = (match, defaults=fanSettings()) =>
   validArtStyle(match?.cardStyle) ? match.cardStyle : validArtStyle(defaults.cardStyle) ? defaults.cardStyle : "retro";
-const kitLabels = {
-  home: "主场球衣", away: "客场球衣", third: "第三球衣", keeper: "门将球衣", other: "其他球衣", unknown: "球衣待补"
-};
-const roleLabels = { starter: "首发", substitute: "替补登场", unknown: "出场方式待补" };
+const kitLabels=()=>({
+  home: tr("主场球衣"), away: tr("客场球衣"), third: tr("第三球衣"), keeper: tr("门将球衣"), other: tr("其他球衣"), unknown: tr("球衣待补")
+});
+const roleLabels=()=>({ starter: tr("首发"), substitute: tr("替补登场"), unknown: tr("出场方式待补") });
 
 const clean = value => String(value ?? "").trim().replace(/\s+/gu, " ");
 const normalized = value => clean(value).normalize("NFKC").toLowerCase();
 const byNewest = (a, b) => b.date.localeCompare(a.date);
 const matchup = match => `${match.home} vs ${match.away}`;
-const kitText = player => player.kit === "other" ? player.kitNote : kitLabels[player.kit];
+const kitText = player => player.kit === "other" ? player.kitNote : kitLabels()[player.kit];
 const localDate = (date = new Date()) => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(part => String(part).padStart(2, "0")).join("-");
 const newId = () => globalThis.crypto.randomUUID?.() ??
@@ -1270,7 +1793,7 @@ function matchingFixture(matches, fields) {
 function upsertFixture(matches, fields, players, editingId) {
   const matchByFields = matchingFixture(matches, fields);
   if (matchByFields && matchByFields.id !== editingId) {
-    throw new Error("这一天的同一对阵已录过。请在比赛记录中打开那一场补录。");
+    throw new Error(tr("这一天的同一对阵已录过。请在比赛记录中打开那一场补录。"));
   }
   const fixture = { ...fields, id: editingId || newId(), players };
   return { fixture, matches: [...matches.filter(match => match.id !== fixture.id), fixture].sort(byNewest) };
@@ -1287,7 +1810,7 @@ function resolvePlayers(matches, fields, rows) {
     const id = player.id || (candidates.length === 1 ? candidates[0].id : newId());
     const nameByTeam = `${name}\u0000${team}`;
     if (ids.has(id) || namesByTeam.has(nameByTeam)) {
-      throw new Error(`「${player.name}」在本场已选过，请合并两条记录。`);
+      throw new Error(`${tr("「{0}」在本场已选过，请合并两条记录。",player.name)}`);
     }
     ids.add(id);
     namesByTeam.add(nameByTeam);
@@ -1334,8 +1857,8 @@ async function readMedia(id) {
   });
 }
 
-const statLabels = ["现场场次", "不同球员", "比赛卡片"];
-const posterFont = '"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif';
+const statLabels=()=>[tr("现场场次"), tr("不同球员"), tr("比赛卡片")];
+const posterFont = 'system-ui, "PingFang SC","Microsoft YaHei",sans-serif';
 
 async function imageFor(key) {
   if (!artwork[key]) return null;
@@ -1357,11 +1880,14 @@ function posterText(ctx, text, x, y, size, weight, color, maxWidth) {
   ctx.fillStyle = color;
   ctx.font = `${weight} ${size}px ${posterFont}`;
   if (maxWidth && ctx.measureText(text).width > maxWidth) {
+    ctx.font = `${weight} ${Math.max(Math.floor(size*.62),Math.floor(size*maxWidth/ctx.measureText(text).width))}px ${posterFont}`;
+  }
+  if (maxWidth && ctx.measureText(text).width > maxWidth*1.17) {
     const letters = Array.from(text);
     while (letters.length && ctx.measureText(letters.join("") + "…").width > maxWidth) letters.pop();
     text = letters.join("") + "…";
   }
-  ctx.fillText(text, x, y);
+  if(maxWidth)ctx.fillText(text,x,y,maxWidth);else ctx.fillText(text,x,y);
 }
 
 function cardMonogram(card) {
@@ -1400,12 +1926,12 @@ function printHeader(ctx,card,img,x,y,width,height,photo=false) {
   ctx.fillRect(-18,10,length+30,116);
   ctx.fillStyle = color;
   ctx.fillRect(-30,0,length+30,116);
-  posterText(ctx,hasFace(card)?title:"通用插画",53,91,91,950,printInk,length-85);
+  posterText(ctx,hasFace(card)?title:tr("通用插画"),53,91,91,950,printInk,length-85);
   ctx.restore();
 }
 
 function performanceText(card) {
-  return [roleLabels[card.role],known(card.goals) && card.goals+" 进球",known(card.assists) && card.assists+" 助攻"].filter(Boolean).join("   ·   ");
+  return [roleLabels()[card.role],known(card.goals) && qty(card.goals,"goal"),known(card.assists) && qty(card.assists,"assist")].filter(Boolean).join(" · ");
 }
 
 
@@ -1429,13 +1955,13 @@ async function makeShareImage(year, counts, cards) {
   ctx.strokeStyle = colors.line;
   ctx.strokeRect(29, 29, 1022, 1052);
   posterText(ctx, year+"   /   "+clubConfig.city, 62, 92, 27, 820, lime, 680);
-  posterText(ctx, "我的高光球员", 61, 193, 72, 870, "#fff", 960);
+  posterText(ctx, tr("我的高光球员"), 61, 193, 72, 870, "#fff", 960);
   counts.forEach((value, i) => {
     const x = 63 + i * 326;
     ctx.fillStyle = colors.ink;
     ctx.fillRect(x, 245, 302, 119);
     posterText(ctx, String(value), x + 23, 310, 54, 830, lime, 242);
-    posterText(ctx, statLabels[i], x + 24, 344, 23, 680, "#e5efd9");
+    posterText(ctx, statLabels()[i], x + 24, 344, 23, 680, "#e5efd9");
   });
 
   const gap = 20;
@@ -1460,27 +1986,27 @@ async function makeShareImage(year, counts, cards) {
     line([dateStamp(card.match.date),card.match.competition].filter(Boolean).join(" · "),546,21,650,printInk);
     ctx.restore();
   }
-  posterText(ctx, "我在现场见过的球员", 63, 1047, 24, 690, colors.text);
+  posterText(ctx, tr("我在现场见过的球员"), 63, 1047, 24, 690, colors.text);
 
   return new Promise((resolve, reject) => canvas.toBlob(
-    blob => blob ? resolve(blob) : reject(new Error("无法生成 PNG。")), "image/png"
+    blob => blob ? resolve(blob) : reject(new Error(tr("无法生成 PNG。"))), "image/png"
   ));
 }
 
 function showSouvenir(key) {
   const card = cardByKey(key);
   if (!card) return;
-  showModal(`${modalHeader("我的现场纪念卡", `${card.name} · ${card.match.date}`)}
+  showModal(`${modalHeader(tr("我的现场纪念卡"), `${card.name} · ${card.match.date}`)}
     <div class="modal-body souvenir-preview">
-      <img class="share-image" hidden alt="本场球员纪念卡预览" id="souvenir-image">
+      <img class="share-image" hidden alt="${tr("本场球员纪念卡预览")}" id="souvenir-image">
       <div class="souvenir-options" id="souvenir-options" data-key="${esc(key)}">
-        ${card.memory ? '<label><input type="checkbox" name="include-memory">附上球员回忆摘录</label>' : ""}
-        ${firstPhoto(card) ? '<label><input type="checkbox" name="include-photo">使用本场照片</label>' : ""}
+        ${card.memory ? `<label><input type="checkbox" name="include-memory">${tr("附上球员回忆摘录")}</label>` : ""}
+        ${firstPhoto(card) ? `<label><input type="checkbox" name="include-photo">${tr("使用本场照片")}</label>` : ""}
       </div>
-      <p class="help">只导出上方预览。分享前请确认有权使用照片及文字，避开票码、座位和他人隐私。</p>
+      <p class="help">${tr("只导出上方预览。分享前请确认有权使用照片及文字，避开票码、座位和他人隐私。")}</p>
       <p id="souvenir-status" role="status"></p>
     </div>
-    <div class="modal-actions">${keyed("story", key, "返回详情", "text compact")}<div class="modal-actions-group" id="save-souvenir"></div></div>`);
+    <div class="modal-actions">${keyed("story", key, tr("返回详情"), "text compact")}<div class="modal-actions-group" id="save-souvenir"></div></div>`);
   refreshSouvenir();
 }
 
@@ -1497,7 +2023,7 @@ async function refreshSouvenir() {
   shareFile = null;
   clearModalMedia();
   const epoch = modalEpoch;
-  status.textContent = "正在生成纪念卡…";
+  status.textContent = tr("正在生成纪念卡…");
   try {
     const blob = await souvenirImage(card, box.querySelector('[name="include-memory"]')?.checked,
       box.querySelector('[name="include-photo"]')?.checked);
@@ -1506,12 +2032,12 @@ async function refreshSouvenir() {
     mediaUrls.push(url);
     image.src = url;
     image.hidden = false;
-    shareFile = new File([blob], `球员纪念卡-${card.match.date}-${card.name.replace(/[\\/:?*"<>|]/g, "")}.png`, {type:"image/png"});
+    shareFile = new File([blob], `${tr("球员纪念卡")}-${card.match.date}-${card.name.replace(/[\\/:?*"<>|]/g, "")}.png`, {type:"image/png"});
     status.textContent = "";
-    save.innerHTML = `${navigator.canShare?.({files:[shareFile]}) ? action("share-native", "系统分享", "outline compact") : ""}
-      <a class="button primary compact" href="${url}" download="${esc(shareFile.name)}">保存 PNG</a>`;
+    save.innerHTML = `${navigator.canShare?.({files:[shareFile]}) ? action("share-native", tr("系统分享"), "outline compact") : ""}
+      <a class="button primary compact" href="${url}" download="${esc(shareFile.name)}">${tr("保存 PNG")}</a>`;
   } catch {
-    status.textContent = "图片无法生成。若勾选了照片，请取消勾选或换用可预览的照片。";
+    status.textContent = tr("图片无法生成。若勾选了照片，请取消勾选或换用可预览的照片。");
   }
 }
 
@@ -1557,7 +2083,7 @@ async function souvenirImage(card, withMemory, withPhoto) {
   ctx.fillStyle = color;
   ctx.fillRect(776,1170,248,58);
   ctx.textAlign = "center";
-  label(index===1 ? "★  第一次见面" : "★  第 "+index+" 次见面",900,1211,30,800,printInk,224);
+  label(index===1 ? tr("★  第一次见面") : tr("★ 第{0}次",index),900,1211,30,800,printInk,224);
   ctx.textAlign = "left";
   if (withMemory && card.memory) {
     const letters = Array.from("“" + clean(card.memory) + "”");
@@ -1569,7 +2095,7 @@ async function souvenirImage(card, withMemory, withPhoto) {
       label(line,56,1273+i*45,33,600,printInk,964);
     }
   } else {
-    label("初见于 " + dateStamp(versions.at(-1).match.date) + "　·　现场见过 " + versions.length + " 场",56,1293,35,690,printInk,960);
+    label(tr("初见于 {0} · 现场见过 {1} 场",dateStamp(versions.at(-1).match.date),versions.length),56,1293,35,690,printInk,960);
   }
   ctx.fillStyle = printInk;
   ctx.fillRect(35,1346,1010,61);
@@ -1608,7 +2134,7 @@ const newestYear = () => [...getMatches()].sort(byNewest)[0]?.date.slice(0, 4) |
 const chevron = (left = false) => `<span aria-hidden="true" class="chevron${left ? " left" : ""}"></span>`;
 const plus = '<span class="plus" aria-hidden="true">+</span>';
 const action = (name, label, style = "") => `<button class="button ${style}" type="button" data-action="${name}">${label}</button>`;
-const editLabel = count => count === 0 ? "未收录球员" : `${count} 张卡`;
+const editLabel = count => count === 0 ? tr("未收录球员") : `${qty(count,"card")}`;
 const shownScore = match => match.homeScore !== "" && match.awayScore !== "" ? `${match.homeScore}∶${match.awayScore}` : "";
 const options = (entries, value) => entries.map(([id, label]) =>
   `<option value="${esc(id)}"${id === value ? " selected" : ""}>${esc(label)}</option>`).join("");
@@ -1626,19 +2152,19 @@ function announce(message) {
 
 function statsMarkup(counts, className = "hero-stats") {
   return `<div class="${className}">${counts.map((count, i) =>
-    `<div class="stat"><strong>${count}</strong><span>${statLabels[i]}</span></div>`).join("")}</div>`;
+    `<div class="stat"><strong>${count}</strong><span>${statLabels()[i]}</span></div>`).join("")}</div>`;
 }
 
 function matchRows(matches, full = false) {
-  if (!matches.length) return '<div class="empty"><p>还没有比赛记录。</p></div>';
+  if (!matches.length) return `<div class="empty"><p>${tr("还没有比赛记录。")}</p></div>`;
   return `<ul class="match-list">${matches.map(m => {
     const [, month, day] = m.date.split("-");
     const result = resultFor(m,clubFor());
-    const subtitle = [m.date.slice(0,4), m.competition, full && m.venue, shownScore(m), m.players.length + " 位球员"].filter(Boolean);
+    const subtitle = [m.date.slice(0,4), m.competition, full && m.venue, shownScore(m), qty(m.players.length,"player")].filter(Boolean);
     return `<li><button type="button" class="match-row" data-action="match-view" data-key="${esc(m.id)}">
-      <span class="date-chip" aria-label="${esc(m.date)}"><strong>${Number(day)}</strong><span>${Number(month)} 月</span></span>
+      <span class="date-chip" aria-label="${esc(m.date)}"><strong>${Number(day)}</strong><span>${monthLabel(month)}</span></span>
       <span class="match-row-main"><strong>${esc(matchup(m))}</strong><small>${subtitle.map(esc).join(" · ")}</small></span>
-      ${result ? `<span class="match-result" data-result="${result}" aria-label="${esc(clubFor().name)}${result}">${result}</span>` : full ? '<span class="edit-label">查看</span>' : chevron()}
+      ${result ? `<span class="match-result" data-result="${result}" aria-label="${esc(clubFor().name)} ${tr(result)}">${tr(result)}</span>` : full ? `<span class="edit-label">${tr("查看")}</span>` : chevron()}
     </button></li>`;
   }).join("")}</ul>`;
 }
@@ -1654,24 +2180,24 @@ function renderGallery() {
   if (!players.length) {
     document.querySelector("#spotlight").hidden = true;
     queueMicrotask(releasePhotos);
-    gallery.innerHTML = active.filter ? '<div class="empty"><h3>没有找到球员</h3><p>可以试试球队名或球员名的一部分。</p></div>'
-      : getMatches().length ? `<div class="empty"><h3>比赛已收录，登场名单待补</h3><p>打开已记录的比赛，加入实际登场的球员。</p>${keyed("edit-match",getMatches()[0].id,"补录最近一场","outline compact")}</div>`
-      : `<div class="empty"><h3>点亮第一位球员</h3><p>记录一场现场比赛，加入实际登场的球员。</p>${action("new-match", plus + " 记录比赛", "outline compact")}</div>`;
+    gallery.innerHTML = active.filter ? `<div class="empty"><h3>${tr("没有找到球员")}</h3><p>${tr("可以试试球队名或球员名的一部分。")}</p></div>`
+      : getMatches().length ? `<div class="empty"><h3>${tr("比赛已收录，登场名单待补")}</h3><p>${tr("打开已记录的比赛，加入实际登场的球员。")}</p>${keyed("edit-match",getMatches()[0].id,tr("补录最近一场"),"outline compact")}</div>`
+      : `<div class="empty"><h3>${tr("点亮第一位球员")}</h3><p>${tr("记录一场现场比赛，加入实际登场的球员。")}</p>${action("new-match", plus + " "+tr("记录比赛"), "outline compact")}</div>`;
     return;
   }
   if (wallMode) return renderWall(gallery,players);
   gallery.innerHTML = `<div class="deck">
-    <div class="stage" tabindex="0" role="region" aria-label="球员卡册，可左右滑动或使用方向键"></div>
+    <div class="stage" tabindex="0" role="region" aria-label="${tr("球员卡册，可左右滑动或使用方向键")}"></div>
     <div class="deck-controls">
-      <button type="button" class="round" data-action="previous" aria-label="上一位球员">${chevron(true)}</button>
+      <button type="button" class="round" data-action="previous" aria-label="${tr("上一位球员")}">${chevron(true)}</button>
       <span class="deck-position" role="status"></span>
-      <button type="button" class="round" data-action="next" aria-label="下一位球员">${chevron()}</button>
+      <button type="button" class="round" data-action="next" aria-label="${tr("下一位球员")}">${chevron()}</button>
       <button type="button" class="flip-card" data-action="flip" aria-pressed="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M3 9c-5 5 5 9 15 6 4-1 6-4 3-6M3 13V9h4"/></svg>
-        <span>看卡背</span>
+        <span>${tr("看卡背")}</span>
       </button>
     </div>
-    
+
   </div>`;
   const remembered = players.findIndex(player => player.id === active.player);
   active.index = remembered >= 0 ? remembered : 0;
@@ -1706,7 +2232,7 @@ function updateDeck(players = galleryPlayers()) {
     }
     button.dataset.pos = offset;
     button.tabIndex = offset === 0 ? 0 : -1;
-    button.setAttribute("aria-label", offset === 0 ? `查看${player.name}的逐场表现` : `翻到${player.name}`);
+    button.setAttribute("aria-label", offset === 0 ? `${tr("查看{0}的逐场表现",player.name)}` : `${tr("翻到{0}",player.name)}`);
     button.dataset.frontLabel = button.getAttribute("aria-label");
     button.setAttribute("aria-hidden", String(Math.abs(offset) === 2));
   }
@@ -1771,7 +2297,7 @@ function filterMatches() {
     (!only || teamSide(m,club)) && normalized([...matchKeys.map(k=>m[k]), ...m.players.flatMap(p=>[p.name,p.alias,p.memory])].join(" ")).includes(term));
   for (const button of main.querySelectorAll("[data-action=match-filter]")) button.setAttribute("aria-pressed",String((button.dataset.key==="club")===only));
   main.querySelector("#match-results").innerHTML=result.length ? matchRows(result,true) :
-    `<div class="empty"><p>${term ? "没有找到比赛，试试其他关键词。" : only ? `这里还没有${esc(club.name)}的比赛。` : "还没有比赛记录。"}</p></div>`;
+    `<div class="empty"><p>${term ? tr("没有找到比赛，试试其他关键词。") : only ? `${tr("这里还没有{0}的比赛。",esc(club.name))}` : tr("还没有比赛记录。")}</p></div>`;
 }
 
 function recapMatches() {
@@ -1784,20 +2310,20 @@ function renderRecap() {
   const matches = recapMatches();
   const cards = cardsFor(matches);
   const selected = active.picks.size;
-  main.innerHTML = `<header class="inner-head highlights-head"><div><h1>分享我的高光球员</h1><p>选出你在现场最难忘的几次表现。</p></div>
-    <label class="select-wrap filter"><select id="recap-year" aria-label="选择年份">${options((years.length ? years : [active.year]).map(year => [year, `${year} 年`]), active.year)}</select></label></header>
-    <section class="recap-hero" aria-label="${active.year} 年数据"><h2>${active.year} 年的现场</h2>${statsMarkup(statistics(matches))}</section>
+  main.innerHTML = `<header class="inner-head highlights-head"><div><h1>${tr("分享我的高光球员")}</h1><p>${tr("选出你在现场最难忘的几次表现。")}</p></div>
+    <label class="select-wrap filter"><select id="recap-year" aria-label="${tr("选择年份")}">${options((years.length ? years : [active.year]).map(year => [year, `${year}`]), active.year)}</select></label></header>
+    <section class="recap-hero" aria-label="${tr("{0} 年数据",active.year)}"><h2>${tr("{0} 年的现场",active.year)}</h2>${statsMarkup(statistics(matches))}</section>
     <section class="panel recap-panel" aria-labelledby="share-title">
-      <div class="panel-heading"><div><h2 id="share-title">挑选单场表现</h2><p id="pick-count">最多选 3 张 · 已选 ${selected} 张</p></div>
-      <button type="button" class="button primary compact" data-action="generate-share"${!selected || sharing ? " disabled" : ""}>${sharing ? "生成中…" : "生成分享图"}</button></div>
+      <div class="panel-heading"><div><h2 id="share-title">${tr("挑选单场表现")}</h2><p id="pick-count">${tr("最多选 3 张 · 已选 {0} 张",selected)}</p></div>
+      <button type="button" class="button primary compact" data-action="generate-share"${!selected || sharing ? " disabled" : ""}>${sharing ? tr("生成中…") : tr("生成分享图")}</button></div>
       ${cards.length ? `<div class="share-grid">${cards.map(card => {
         const picked = active.picks.has(card.key);
         return `<button type="button" class="share-option" data-action="pick-card" data-key="${esc(card.key)}" aria-pressed="${picked}"${selected === 3 && !picked ? ' aria-disabled="true"' : ""}>
           ${cardThumb(card)}
-          <span><strong>${esc(card.name)}</strong><small>${esc(card.match.date)} · ${esc(kitText(card))}</small><small>${esc(matchup(card.match))}</small></span>
+          <span><strong>${esc(card.name)}</strong><small>${esc(dateStamp(card.match.date))} · ${esc(kitText(card))}</small><small>${esc(matchup(card.match))}</small></span>
           <span class="pick-mark" aria-hidden="true">${picked ? "✓" : ""}</span>
         </button>`;
-      }).join("")}</div>` : '<div class="empty"><p>收录球员后，就能挑选比赛卡分享。</p></div>'}
+      }).join("")}</div>` : `<div class="empty"><p>${tr("收录球员后，就能挑选比赛卡分享。")}</p></div>`}
     </section>`;
 }
 
@@ -1810,7 +2336,7 @@ function clearModalMedia() {
 function modalHeader(title, subtitle = "") {
   return `<header class="modal-top">
     <div><h2 id="modal-title" tabindex="-1">${esc(title)}</h2>${subtitle ? `<p>${esc(subtitle)}</p>` : ""}</div>
-    <button class="round close" type="button" data-action="close-modal" aria-label="关闭">×</button></header>`;
+    <button class="round close" type="button" data-action="close-modal" aria-label="${tr("关闭")}">×</button></header>`;
 }
 
 function showModal(html, focus = "#modal-title", preserveScroll = false) {
@@ -1825,7 +2351,7 @@ function showModal(html, focus = "#modal-title", preserveScroll = false) {
 }
 
 function formatStats(value) {
-  return value == null || value === "" ? "未记录" : String(value);
+  return value == null || value === "" ? tr("未记录") : String(value);
 }
 
 async function renderDetailMedia(entries) {
@@ -1838,7 +2364,7 @@ async function renderDetailMedia(entries) {
     const blob = await readMedia(attachment.id).catch(() => null);
     if (!modal.open || epoch !== modalEpoch) return;
     if (!blob) {
-      item.textContent = `${attachment.name}（附件无法读取）`;
+      item.textContent = `${attachment.name}${tr("（附件无法读取）")}`;
       continue;
     }
     const url = URL.createObjectURL(blob);
@@ -1854,7 +2380,7 @@ async function renderDetailMedia(entries) {
       preview.alt = attachment.name;
       preview.loading = "lazy";
     }
-    preview.addEventListener("error",()=>{const p=document.createElement("small");p.textContent="浏览器无法预览，请下载原文件查看。";preview.replaceWith(p);},{once:true});
+    preview.addEventListener("error",()=>{const p=document.createElement("small");p.textContent=tr("浏览器无法预览，请下载原文件查看。");preview.replaceWith(p);},{once:true});
     preview.src = url;
     const link = document.createElement("a");
     link.href = url;
@@ -1877,26 +2403,26 @@ async function showShare() {
   try {
     const blob = await makeShareImage(year, statistics(matches), cards);
     if (active.route !== "recap" || generation !== shareGeneration) return;
-    shareFile = new File([blob], `我的高光球员-${year}.png`, { type: blob.type });
+    shareFile = new File([blob], `${tr("我的高光球员")}-${year}.png`, { type: blob.type });
     const url = URL.createObjectURL(blob);
     const canShare = navigator.canShare?.({ files: [shareFile] });
-    showModal(`${modalHeader(`${year} · 我的高光球员`)}
-      <div class="modal-body"><img class="share-image" src="${url}" alt="${year} 我的高光球员分享图，含三个统计和选中的比赛卡"></div>
+    showModal(`${modalHeader(`${year} · ${tr("我的高光球员")}`)}
+      <div class="modal-body"><img class="share-image" src="${url}" alt="${year} ${tr("我的高光球员分享图，含三个统计和选中的比赛卡")}"></div>
       <div class="modal-actions"><span></span><div class="modal-actions-group">
-        ${canShare ? action("share-native", "系统分享", "outline compact") : ""}
-        <a class="button primary compact" href="${url}" download="${esc(shareFile.name)}">下载 PNG</a>
+        ${canShare ? action("share-native", tr("系统分享"), "outline compact") : ""}
+        <a class="button primary compact" href="${url}" download="${esc(shareFile.name)}">${tr("下载 PNG")}</a>
       </div></div>`);
     mediaUrls.push(url);
     modalOpener = main.querySelector('[data-action="generate-share"]');
   } catch {
-    announce("暂时无法生成分享图，请重试。");
+    announce(tr("暂时无法生成分享图，请重试。"));
   } finally {
     if (generation === shareGeneration) {
       sharing = false;
       const generate = main.querySelector('[data-action="generate-share"]');
       if (generate) {
         generate.disabled = active.picks.size === 0;
-        generate.textContent = "生成分享图";
+        generate.textContent = tr("生成分享图");
       }
     }
   }
@@ -1936,7 +2462,7 @@ function updatePicks(button) {
   if (active.picks.has(key)) active.picks.delete(key);
   else if (active.picks.size < 3) active.picks.add(key);
   else {
-    announce("已选三张。取消其中一张后可换卡。");
+    announce(tr("已选三张。取消其中一张后可换卡。"));
     return;
   }
   const picked = active.picks.has(key);
@@ -1947,7 +2473,7 @@ function updatePicks(button) {
     if (disabled) card.setAttribute("aria-disabled", "true");
     else card.removeAttribute("aria-disabled");
   }
-  main.querySelector("#pick-count").textContent = `最多选 3 张 · 已选 ${active.picks.size} 张`;
+  main.querySelector("#pick-count").textContent = `${tr("最多选 3 张 · 已选 {0} 张",active.picks.size)}`;
   main.querySelector('[data-action="generate-share"]').disabled = !active.picks.size || sharing;
 }
 
@@ -2010,8 +2536,8 @@ function handleClick(event) {
     case "pick-card": updatePicks(button); break;
     case "generate-share": showShare(); break;
     case "share-native":
-      if (shareFile) navigator.share({ files: [shareFile], title: "我的高光球员" }).catch(error => {
-        if (error.name !== "AbortError") announce("系统分享未完成，可以下载 PNG。");
+      if (shareFile) navigator.share({ files: [shareFile], title: tr("我的高光球员") }).catch(error => {
+        if (error.name !== "AbortError") announce(tr("系统分享未完成，可以下载 PNG。"));
       });
       break;
     case "editor-back": editorBack(); break;
@@ -2091,8 +2617,8 @@ const teams=[{id:clubConfig.code,name:clubConfig.team,a:clubConfig.colors.blue,b
 const clubById = new Map(teams.map(team=>[team.id,team]));
 const clubNames = new Map(teams.flatMap(team=>[team.name,team.id,...team.aliases].map(name=>[normalized(name),team])));
 const clubToken = name => clubNames.get(normalized(name))?.id || normalized(name);
-const editions={night:"主场之夜"};
-const neutral={id:"away",name:"客队",a:"#325580",b:"#163556",accent:"#8ed5ff"};
+const editions=()=>({night:tr("主场之夜")});
+const neutral={id:"away",get name(){return tr("客队")},a:"#325580",b:"#163556",accent:"#8ed5ff"};
 const validHex = text => typeof text==="string" && /^#[0-9a-f]{6}$/i.test(text);
 const channels = color => [1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
 function blend(a,b,amount) {
@@ -2150,7 +2676,7 @@ function teamShortcut() {
   const club=clubFor(fanSettings());
   if (club.id==="none") return "";
   return `<div class="club-shortcut">${shirt(club)}<b>${esc(club.name)}</b>
-    ${keyed("team-side","home","主场","outline compact")}${keyed("team-side","away","客场","outline compact")}</div>`;
+    ${keyed("team-side","home",tr("主场"),"outline compact")}${keyed("team-side","away",tr("客场"),"outline compact")}</div>`;
 }
 function useClub(side) {
   const fields=modal.querySelector("#match-form")?.elements;
@@ -2160,7 +2686,7 @@ function useClub(side) {
   const chosen=fields.namedItem(side);
   if (clean(chosen.value) && !supports(chosen.value,club)) {
     if (clean(other.value) && !supports(other.value,club)) {
-      reportEditorError("两支球队都已填写。如需替换，请先清空其中一方。");
+      reportEditorError(tr("两支球队都已填写。如需替换，请先清空其中一方。"));
       return;
     }
     other.value=chosen.value;
@@ -2177,15 +2703,15 @@ const pageSize = 24;
 function gallerySwitch() {
   const shape = wallMode ? '<rect x="7" y="3" width="11" height="17" rx="1.5"/><path d="M3 7v10M22 7v10"/>' :
     '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>';
-  return `<button type="button" class="view-switch" data-action="switch-view" aria-label="切换到${wallMode ? "翻卡" : "卡墙"}">
+  return `<button type="button" class="view-switch" data-action="switch-view" aria-label="${tr("切换到")}${wallMode ? tr("翻卡") : tr("卡墙")}">
     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${shape}</svg>
-    ${wallMode ? "翻卡" : "卡墙"}</button>`;
+    ${wallMode ? tr("翻卡") : tr("卡墙")}</button>`;
 }
 function toggleWall() {
   wallMode=!wallMode;
   wallPage=Math.max(0,Math.floor(galleryPlayers().findIndex(p=>p.id===active.player)/pageSize));
   try { localStorage.setItem(viewStorage,wallMode ? "wall" : "deck"); }
-  catch { announce("当前浏览器无法记住视图选择。"); }
+  catch { announce(tr("当前浏览器无法记住视图选择。")); }
   renderAlbum();
 }
 function renderWall(gallery,players) {
@@ -2194,18 +2720,18 @@ function renderWall(gallery,players) {
   wallPage=Math.max(0,Math.min(wallPage,pages-1));
   const visible=players.slice(wallPage*pageSize,(wallPage+1)*pageSize);
   gallery.innerHTML=`<div class="wall-grid">${visible.map(profile=>`<button type="button" class="wall-item" data-action="wall-player"
-    data-key="${esc(profile.cover.key)}" aria-label="查看${esc(profile.name)}的逐场表现">${cardFace(profile,true)}</button>`).join("")}</div>
+    data-key="${esc(profile.cover.key)}" aria-label="${tr("查看{0}的逐场表现",esc(profile.name))}">${cardFace(profile,true)}</button>`).join("")}</div>
     ${pages>1 ? `<div class="wall-nav">
-      <button type="button" class="button outline compact" data-action="wall-back" ${wallPage===0 ? "disabled" : ""}>上一页</button>
+      <button type="button" class="button outline compact" data-action="wall-back" ${wallPage===0 ? "disabled" : ""}>${tr("上一页")}</button>
       <span>${wallPage+1} / ${pages}</span>
-      <button type="button" class="button outline compact" data-action="wall-next" ${wallPage===pages-1 ? "disabled" : ""}>下一页</button>
+      <button type="button" class="button outline compact" data-action="wall-next" ${wallPage===pages-1 ? "disabled" : ""}>${tr("下一页")}</button>
     </div>` : ""}`;
   hydratePhotos(gallery);
 }
 
 
 const printInk="#101c37",printPaper="#fff0cf";
-const printPoses={shirt:"球衣",portrait:"正脸插画"};
+const printPoses=()=>({shirt:tr("球衣"),portrait:tr("正脸插画")});
 const hasFace=()=>true;
 const facePose=()=>"portrait";
 function printDesign(card,style=artStyleFor(card.match)) {
@@ -2223,15 +2749,15 @@ function cardFace(entry, summary = false) {
   const card = summary ? entry.cover : entry;
   const {art, color, club, title, name, style, pose} = printDesign(card);
   const photo = card.photoCover !== false && firstPhoto(card);
-  const left = summary ? `见过 ${entry.versions.length} 场` : kitText(card);
-  const nameSize = Math.min(11.6, 57 / Array.from(name).length);
+  const left = summary ? `${tr("见过 {0} 场",entry.versions.length)}` : kitText(card);
+  const nameSize = Math.min(10.4, 147 / Array.from(name).length);
   return `<div class="print-card" data-style="${style}" data-pose="${pose}" style="--label:${color};--team-a:${club.a};--team-b:${club.b}">
     <div class="ink-frame">
       <div class="ink-portrait"${photo ? ` data-photo="${esc(photo.id)}"` : ""}>
         <img src="${art}" alt="" draggable="false">
-        <span class="ink-signature">${esc(hasFace(card)?title:"通用插画")}</span>
+        <span class="ink-signature">${esc(hasFace(card)?title:tr("通用插画"))}</span>
       </div>
-      <div class="ink-name"><strong style="font-size:${Math.max(7.7,nameSize)}cqw">${esc(name)}</strong><small>${esc(card.team)}</small></div>
+      <div class="ink-name"><strong style="font-size:${Math.max(5.3,nameSize)}cqw">${esc(name)}</strong><small>${esc(card.team)}</small></div>
     </div>
     <div class="ink-ticket"><b>${summary ? '<i aria-hidden="true">★</i> ' : ""}${esc(left)}</b>
       <time>${summary && card.featured ? "★ " : ""}${dateStamp(card.match.date)}</time></div>
@@ -2244,15 +2770,15 @@ function cardReverse(player) {
   const first = versions.at(-1);
   const picks = versions.length > 1 ? [first, versions[0]] : [first];
   return `<div class="print-card reverse-card" style="--label:${color}" data-number="${esc(cover.number)}">
-    <div class="reverse-head"><b>见过 ${versions.length} 场</b><span>现场档案</span></div>
+    <div class="reverse-head"><b>${tr("见过 {0} 场",versions.length)}</b><span>${tr("现场档案")}</span></div>
     <strong class="reverse-title">${esc(name)}</strong>
     <div class="reverse-record">${picks.map(({match,goals,assists,role},i) => `<div>
-      <b>${i ? "最近" : "初见"} · ${dateStamp(match.date)}</b>
+      <b>${i ? tr("最近") : tr("初见")} · ${dateStamp(match.date)}</b>
       <strong>${esc(match.home)} ${esc(shownScore(match) || "vs")} ${esc(match.away)}</strong>
-      <span>${joinInfo([roleLabels[role], known(goals) && goals+" 球", known(assists) && assists+" 助"])}</span>
+      <span>${joinInfo([roleLabels()[role], known(goals) && goals+" "+shortStat("goal"), known(assists) && assists+" "+shortStat("assist")])}</span>
       ${picks.length===1 ? `<span>${joinInfo([match.competition,match.season])}</span><span>${esc(match.venue)}</span>` : ""}
     </div>`).join("")}</div>
-    <div class="reverse-more">${versions.length===1 ? "查看本场表现与回忆" : "查看全部 "+versions.length+" 场与回忆"}</div>
+    <div class="reverse-more">${versions.length===1 ? tr("查看本场表现与回忆") : tr("查看全部 {0} 场与回忆",versions.length)}</div>
   </div>`;
 }
 
@@ -2265,12 +2791,12 @@ function flipPrint(button) {
     const player = playerDirectory(getMatches()).get(front.dataset.key);
     if (!player) return;
     front.insertAdjacentHTML("beforeend", cardReverse(player));
-    front.setAttribute("aria-label", front.lastElementChild.innerText + "，查看逐场表现");
+    front.setAttribute("aria-label", front.lastElementChild.innerText + tr("，查看逐场表现"));
   }
   if (back) front.setAttribute("aria-label", front.dataset.frontLabel);
   front.classList.toggle("reversed", !back);
   button.setAttribute("aria-pressed", String(!back));
-  button.querySelector("span").textContent = back ? "看卡背" : "看正面";
+  button.querySelector("span").textContent = back ? tr("看卡背") : tr("看正面");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     front.querySelector(back ? ".print-card" : ".reverse-card").animate([
       {transform:"perspective(680px) rotateY("+(back ? "-74deg" : "74deg")+")"},
@@ -2283,13 +2809,13 @@ function flipPrint(button) {
 const photoURLs = new Map();
 const firstPhoto = card => card.media?.find(file => file.type.startsWith("image/"));
 const known = value => value !== "" && value != null;
-const dateStamp = date => date.replaceAll("-", ".");
+const dateStamp = date => lang==="zh"?date.replaceAll("-", "."):new Intl.DateTimeFormat(langCode(),{timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(date+"T00:00:00Z"));
 const joinInfo = items => items.filter(Boolean).map(esc).join(" · ");
 const cardByKey = key => cardsFor(getMatches()).find(entry => entry.key === key);
 const keyed = (name, key, label, style = "") =>
   `<button type="button" class="button ${style}" data-action="${name}" data-key="${esc(key)}">${label}</button>`;
-const performanceLine = card => joinInfo([roleLabels[card.role],
-  known(card.goals) && `${card.goals} 进球`, known(card.assists) && `${card.assists} 助攻`]);
+const performanceLine = card => joinInfo([roleLabels()[card.role],
+  known(card.goals) && `${qty(card.goals,"goal")}`, known(card.assists) && `${qty(card.assists,"assist")}`]);
 
 function releasePhotos() {
   for (const [node, url] of photoURLs) if (!node.isConnected) {
@@ -2332,14 +2858,14 @@ function career(versions) {
   }
   const incomplete = versions.some(card => !known(card.goals) || !known(card.assists));
   return `<div class="career">
-    <span><b>${versions.length}</b> 见过场次</span>
-    <span><b>${total("goals")}</b> 现场进球</span>
-    <span><b>${total("assists")}</b> 现场助攻</span>
-  </div>${incomplete ? '<p class="missing-stats">仅统计已填数据，+ 表示有场次待补，— 表示未记录。</p>' : ""}`;
+    <span><b>${versions.length}</b> ${tr("见过场次")}</span>
+    <span><b>${total("goals")}</b> ${tr("现场进球")}</span>
+    <span><b>${total("assists")}</b> ${tr("现场助攻")}</span>
+  </div>${incomplete ? `<p class="missing-stats">${tr("仅统计已填数据，+ 表示有场次待补，— 表示未记录。")}</p>` : ""}`;
 }
 
 function seatInfo(match) {
-  return [match.seat, match.company && `和${match.company}一起`].filter(Boolean).join(" · ");
+  return [match.seat, match.company && `${tr("和{0}一起",match.company)}`].filter(Boolean).join(" · ");
 }
 
 function toggleFeature(key) {
@@ -2348,7 +2874,7 @@ function toggleFeature(key) {
   try {
     const latest = loadAlbums();
     if (JSON.stringify(latest.personal) !== JSON.stringify(getMatches())) {
-      throw new Error("卡册已在其他页面更新，请刷新后再试。");
+      throw new Error(tr("卡册已在其他页面更新，请刷新后再试。"));
     }
     for (const m of latest.personal) {
       for (const p of m.players) if (p.id === card.id) p.featured = m.id === card.match.id && !card.featured;
@@ -2359,7 +2885,7 @@ function toggleFeature(key) {
     refresh();
     showDetails(key);
   } catch (issue) {
-    modal.querySelector("[data-action=feature]").textContent = issue instanceof DOMException ? "保存失败，请检查存储空间" : issue.message;
+    modal.querySelector("[data-action=feature]").textContent = issue instanceof DOMException ? tr("保存失败，请检查存储空间") : issue.message;
   }
 }
 
@@ -2372,8 +2898,8 @@ function coverExample() {
 }
 
 function styleChoices(card,selected,actionName) {
-  return `<div class="art-choices" role="group" aria-label="${actionName==="default-art" ? "默认球员卡画风" : "本场球员卡画风"}">
-    ${Object.entries(artStyles).map(([id,name])=>`<button type="button" class="art-choice" data-action="${actionName}" data-key="${id}" aria-pressed="${id===selected}">
+  return `<div class="art-choices" role="group" aria-label="${actionName==="default-art" ? tr("默认球员卡画风") : tr("本场球员卡画风")}">
+    ${Object.entries(artStyles()).map(([id,name])=>`<button type="button" class="art-choice" data-action="${actionName}" data-key="${id}" aria-pressed="${id===selected}">
       <img src="${printDesign(card,id).art}" alt="" draggable="false"><span>${name}</span></button>`).join("")}</div>`;
 }
 
@@ -2381,8 +2907,8 @@ function styleEntry(card,fromMatch=false) {
   if (!card) return "";
   const style=artStyleFor(card.match);
   return `<button type="button" class="style-entry" data-action="${fromMatch ? "game-art" : "player-art"}" data-key="${esc(card.key)}">
-    <span class="style-stack" aria-hidden="true">${Object.keys(artStyles).map(id=>`<img alt="" src="${printDesign(card,id).art}">`).join("")}</span>
-    <span>本场画风</span><strong>${artStyles[style]}</strong>${chevron()}</button>`;
+    <span class="style-stack" aria-hidden="true">${Object.keys(artStyles()).map(id=>`<img alt="" src="${printDesign(card,id).art}">`).join("")}</span>
+    <span>${tr("本场画风")}</span><strong>${artStyles()[style]}</strong>${chevron()}</button>`;
 }
 
 function openPrintOptions(key,fromMatch=false) {
@@ -2390,24 +2916,24 @@ function openPrintOptions(key,fromMatch=false) {
   if (!card) return;
   const {match}=card;
   const photo=firstPhoto(card);
-  const poses=[["portrait","正脸插画"]];
-  if (photo) poses.push(["photo","现场照片"]);
+  const poses=[["portrait",tr("正脸插画")]];
+  if (photo) poses.push(["photo",tr("现场照片")]);
   printDraft={card,fromMatch,style:match.cardStyle || "",pose:facePose(card),photo:!!photo && card.photoCover!==false};
-  showModal(`${modalHeader("本场画风",dateStamp(match.date)+" · "+matchup(match))}
+  showModal(`${modalHeader(tr("本场画风"),dateStamp(match.date)+" · "+matchup(match))}
     <div class="modal-body print-body">
       <div id="art-preview" aria-live="polite"></div>
       <div class="style-picker">
-        <div class="art-line"><h3>本场共 ${match.players.length} 张卡</h3>
+        <div class="art-line"><h3>${tr("本场共 {0} 张卡",match.players.length)}</h3>
           <button type="button" class="art-follow" data-action="follow-art"></button></div>
         <div id="fixture-choices"></div>
-        <div class="pose-panel">${poses.length>1 ? `<h3>${esc(card.name)}的卡面</h3><div class="pose-list">
+        <div class="pose-panel">${poses.length>1 ? `<h3>${tr("{0}的卡面",esc(card.name))}</h3><div class="pose-list">
           ${poses.map(([id,label])=>`<button type="button" data-action="pose" data-key="${id}">${label}</button>`).join("")}
         </div>` : ""}
         <p id="art-explain" class="style-hint"></p></div>
         ${formFeedback()}
       </div>
     </div>
-    <div class="modal-actions">${action("exit-art","取消","text")}${action("apply-art","保存本场","primary")}</div>`);
+    <div class="modal-actions">${action("exit-art",tr("取消"),"text")}${action("apply-art",tr("保存本场"),"primary")}</div>`);
   previewPrint();
 }
 
@@ -2419,7 +2945,7 @@ function previewPrint() {
   preview.innerHTML=cardFace(card);
   hydratePhotos(preview);
   const follow=modal.querySelector(".art-follow");
-  follow.textContent=draft.style ? "恢复跟随卡册" : "跟随卡册 · "+artStyles[chosen];
+  follow.textContent=draft.style ? tr("恢复跟随卡册") : tr("跟随卡册 ·")+" "+artStyles()[chosen];
   follow.setAttribute("aria-pressed",String(!draft.style));
   const controls=modal.querySelector("#fixture-choices");
   if (controls.dataset.pose!==draft.pose) {
@@ -2428,8 +2954,8 @@ function previewPrint() {
   }
   for(const b of controls.querySelectorAll("button")) b.setAttribute("aria-pressed",String(chosen===b.dataset.key));
   for (const b of modal.querySelectorAll("[data-action=pose]")) b.setAttribute("aria-pressed",String(b.dataset.key===(draft.photo?"photo":draft.pose)));
-  const hint = draft.photo ? "这张卡保留现场照片，画风用于本场插画卡。导出照片仍需勾选。"
-    : "漫画形象为示意。你的照片保存在本机，分享时可另选。";
+  const hint = draft.photo ? tr("这张卡保留现场照片，画风用于本场插画卡。导出照片仍需勾选。")
+    : tr("漫画形象为示意。你的照片保存在本机，分享时可另选。");
   modal.querySelector("#art-explain").textContent=hint;
 }
 
@@ -2437,7 +2963,7 @@ function choosePrint(action,key) {
   if (!printDraft) return;
   if (action==="pose") {
     printDraft.photo=key==="photo";
-    if (Object.hasOwn(printPoses,key)) printDraft.pose=key;
+    if (Object.hasOwn(printPoses(),key)) printDraft.pose=key;
   } else if (action==="follow-art") printDraft.style="";
   else if (validArtStyle(key)) printDraft.style=key;
   previewPrint();
@@ -2458,7 +2984,7 @@ function savePrint() {
     const fixture=latest.personal.find(m=>m.id===card.match.id);
     if (!fixture || JSON.stringify(fixture)!==JSON.stringify(card.match) ||
         !style && artStyleFor(null,latest.supporter || {})!==artStyleFor(null)) {
-      return reportEditorError("比赛或默认画风已在其他页面更改，请刷新后再试。");
+      return reportEditorError(tr("比赛或默认画风已在其他页面更改，请刷新后再试。"));
     }
     const player=fixture.players.find(p=>p.id===card.id);
     fixture.cardStyle=style;
@@ -2468,7 +2994,7 @@ function savePrint() {
     albums=latest;
     storageProblem=false;
   } catch {
-    return reportEditorError("本场画风未保存，请检查浏览器存储权限和剩余空间。");
+    return reportEditorError(tr("本场画风未保存，请检查浏览器存储权限和剩余空间。"));
   }
   cancelShareGeneration();
   refresh();
@@ -2507,13 +3033,13 @@ async function storedZip(files, onProgress) {
   const now=new Date();
   const date=((now.getFullYear()-1980)<<9) | ((now.getMonth()+1)<<5) | now.getDate();
   const time=(now.getHours()<<11) | (now.getMinutes()<<5) | (now.getSeconds()>>1);
-  if (files.length >= 65535) throw new Error("附件数量超过本版 ZIP 上限。");
+  if (files.length >= 65535) throw new Error(tr("附件数量超过本版 ZIP 上限。"));
   for (const [i,entry] of files.entries()) {
     onProgress(i+1,files.length);
     const name = new TextEncoder().encode(entry.name);
     const blob = await entry.read();
-    if (!(blob instanceof Blob)) throw new Error("有附件无法读取，未生成不完整的备份。请先核对原文件。");
-    if (offset+blob.size+directorySize+128+name.length*2 >= fileLimit) throw new Error("这本卡册已超过本版单个 ZIP 的 4 GiB 上限。");
+    if (!(blob instanceof Blob)) throw new Error(tr("有附件无法读取，未生成不完整的备份。请先核对原文件。"));
+    if (offset+blob.size+directorySize+128+name.length*2 >= fileLimit) throw new Error(tr("这本卡册已超过本版单个 ZIP 的 4 GiB 上限。"));
     const crc=await crc32(blob);
     const fields = [[4,20],[6,0x800],[10,time],[12,date],[14,crc,4],[18,blob.size,4],[22,blob.size,4],[26,name.length]];
     content.push(zipHeader(30,0x04034b50,fields),name,blob);
@@ -2525,7 +3051,7 @@ async function storedZip(files, onProgress) {
   return new Blob([...content,...central,end],{type:"application/zip"});
 }
 function requireValid(value) {
-  if (!value) throw new Error("这个备份不完整或格式不符，请选择从本页导出的原始 ZIP 文件。");
+  if (!value) throw new Error(tr("这个备份不完整或格式不符，请选择从本页导出的原始 ZIP 文件。"));
 }
 async function unpackArchive(file) {
   const entries = new Map(), decoder = new TextDecoder("utf-8",{fatal:true});
@@ -2595,7 +3121,7 @@ function validateMatches(matches) {
         return [key,value];
       }));
       requireValid(clean(values.name) && ["home","away"].includes(values.side) &&
-        Object.hasOwn(kitLabels,values.kit) && Object.hasOwn(roleLabels,values.role) &&
+        Object.hasOwn(kitLabels(),values.kit) && Object.hasOwn(roleLabels(),values.role) &&
         (values.kit!=="other" || clean(values.kitNote)) && ["goals","assists","number"].every(k=>number(values[k])));
       if (p.featured) { requireValid(!pinned.has(p.id)); pinned.add(p.id); }
       const files=(p.media || []).map(f=>{
@@ -2605,7 +3131,7 @@ function validateMatches(matches) {
         return {id:f.id, type:f.type, name:f.name};
       });
       requireValid(p.photoCover === undefined || typeof p.photoCover === "boolean");
-      requireValid(p.pose===undefined || typeof p.pose==="string" && Object.hasOwn(printPoses,p.pose));
+      requireValid(p.pose===undefined || typeof p.pose==="string" && Object.hasOwn(printPoses(),p.pose));
       return {id:p.id,...values,featured:!!p.featured,photoCover:p.photoCover,pose:p.pose,media:files};
     })};
   });
@@ -2648,19 +3174,19 @@ function showArchive() {
   importPlan=null;
   const matches=albums.personal;
   const [games,players,cards]=statistics(matches);
-  showModal(`${modalHeader("备份与恢复","我的卡册")}
+  showModal(`${modalHeader(tr("备份与恢复"),tr("我的卡册"))}
     <div class="modal-body vault-body">
-      <section class="ticket-scene"><small>我的卡册 · 当前浏览器</small>
-        <h3>${games} 场比赛 · ${players} 位球员</h3>
-        <p>${cards} 张比赛卡 · ${allMedia(matches).length} 个附件</p>
+      <section class="ticket-scene"><small>${tr("我的卡册 · 当前浏览器")}</small>
+        <h3>${qty(games,"match")} · ${qty(players,"player")}</h3>
+        <p>${qty(cards,"card")} · ${qty(allMedia(matches).length,"file")}</p>
       </section>
-      <p class="help">记录保存在当前浏览器。换机或清除浏览器数据前，请先保存备份。ZIP 含私人回忆和原始附件，未经加密，请妥善保管。</p>
-      <section class="backup-section"><h3>导出整本卡册</h3>
-        <p>${games ? "解压后打开 index.html，就能离线翻看。原始照片和视频存放在 media 文件夹里。" : "先记录自己的第一场比赛，或从已有备份恢复。"}</p>
-        <button type="button" class="button primary" data-action="export-album" ${games ? "" : "disabled"}>生成 ZIP 备份</button></section>
-      <section class="backup-section"><h3>从备份恢复</h3><p>先预览，再确认导入。保留本机修改过的比赛。未编辑的预填场次可以从备份恢复。</p>
-      <input id="archive-file" aria-label="选择卡册备份" type="file" accept=".zip,application/zip"></section>
-      ${legacyMatches(albums).length?'<section class="backup-section"><h3>旧版记录</h3><p>这些编辑未计入到场统计。可单独保存比赛和原始附件。</p>'+action("export-legacy","导出旧版记录","outline compact")+'</section>':""}
+      <p class="help">${tr("记录保存在当前浏览器。换机或清除浏览器数据前，请先保存备份。ZIP 含私人回忆和原始附件，未经加密，请妥善保管。")}</p>
+      <section class="backup-section"><h3>${tr("导出整本卡册")}</h3>
+        <p>${games ? tr("解压后打开 index.html，就能离线翻看。原始照片和视频存放在 media 文件夹里。") : tr("先记录自己的第一场比赛，或从已有备份恢复。")}</p>
+        <button type="button" class="button primary" data-action="export-album" ${games ? "" : "disabled"}>${tr("生成 ZIP 备份")}</button></section>
+      <section class="backup-section"><h3>${tr("从备份恢复")}</h3><p>${tr("先预览，再确认导入。保留本机修改过的比赛。未编辑的预填场次可以从备份恢复。")}</p>
+      <input id="archive-file" aria-label="${tr("选择卡册备份")}" type="file" accept=".zip,application/zip"></section>
+      ${legacyMatches(albums).length?`<section class="backup-section"><h3>${tr("旧版记录")}</h3><p>${tr("这些编辑未计入到场统计。可单独保存比赛和原始附件。")}</p>`+action("export-legacy",tr("导出旧版记录"),"outline compact")+'</section>':""}
       <div id="archive-result" role="status"></div>
     </div>`);
 }
@@ -2678,9 +3204,9 @@ async function archiveJob(operation) {
     await operation(output);
   } catch (issue) {
     output.dataset.failed="true";
-    output.textContent=issue instanceof DOMException ? "读取或保存失败，请检查文件和设备空间。现有记录未被覆盖。" :
+    output.textContent=issue instanceof DOMException ? tr("读取或保存失败，请检查文件和设备空间。现有记录未被覆盖。") :
       issue instanceof SyntaxError || issue instanceof TypeError || issue instanceof RangeError ?
-        "备份文件无法识别，请重新选择原始 ZIP。" : issue.message;
+        tr("备份文件无法识别，请重新选择原始 ZIP。") : issue.message;
   } finally {
     for (const control of controls) control.disabled=false;
     archiveBusy=false;
@@ -2692,24 +3218,24 @@ function exportAlbum(legacy=false) {
     importPlan=null;
     const snapshot=loadAlbums();
     const matches=legacy?legacyMatches(snapshot):snapshot.personal;
-    if (!matches.length) throw new Error("我的卡册还是空的。");
+    if (!matches.length) throw new Error(tr("我的卡册还是空的。"));
     const contents={format:"album.personal",version:1,created:new Date().toISOString(),matches,supporter:readSupporter(snapshot.supporter)};
     const files=[{name:"album.json",read:()=>new Blob([JSON.stringify(contents,null,2)])},
       {name:"index.html",read:()=>new Blob([offlineIndex(matches,readSupporter(snapshot.supporter))],{type:"text/html"})},
       ...allMedia(matches).map(f=>({name:archiveName(f),read:()=>readMedia(f.id)}))];
-    const blob=await storedZip(files,(i,n)=>{ output.textContent=`正在校验并打包 ${i} / ${n}…`; });
+    const blob=await storedZip(files,(i,n)=>{ output.textContent=`${tr("正在校验并打包")} ${i} / ${n}…`; });
     const url=URL.createObjectURL(blob);
     mediaUrls.push(url);
-    output.innerHTML=`<strong>备份已生成 · ${matches.length} 场比赛，${files.length-2} 个附件</strong>
-      <p>点下方按钮，把文件存到手机或电脑。</p>
-      <a class="button dark" href="${url}" download="${legacy?"旧版记录":"观赛记录"}-${localDate()}.zip">保存 ZIP 文件</a>`;
+    output.innerHTML=`<strong>${tr("备份已生成")} · ${qty(matches.length,"match")} · ${qty(files.length-2,"file")}</strong>
+      <p>${tr("点下方按钮，把文件存到手机或电脑。")}</p>
+      <a class="button dark" href="${url}" download="${legacy?tr("旧版记录"):tr("观赛记录")}-${localDate()}.zip">${tr("保存 ZIP 文件")}</a>`;
   });
 }
 function inspectArchive(file) {
   archiveJob(async output=>{
     importPlan=null;
     modal.querySelector("#archive-file").value="";
-    output.textContent="正在检查备份…";
+    output.textContent=tr("正在检查备份…");
     const entries=await unpackArchive(file);
     const manifest=entries.get("album.json");
     requireValid(manifest && manifest.blob.size<32*1024*1024 && await crc32(manifest.blob)===manifest.checksum);
@@ -2720,7 +3246,7 @@ function inspectArchive(file) {
     const index=entries.get("index.html");
     requireValid(index && attachments.length+2===entries.size && await crc32(index.blob)===index.checksum);
     for (const [index,f] of attachments.entries()) {
-      output.textContent=`正在校验附件 ${index+1} / ${attachments.length}…`;
+      output.textContent=`${tr("正在校验附件")} ${index+1} / ${attachments.length}…`;
       const item=entries.get(archiveName(f));
       requireValid(item && await crc32(item.blob)===item.checksum);
     }
@@ -2731,12 +3257,12 @@ function inspectArchive(file) {
     const {fresh,skipped}=planMerge(retain,matches);
     const supporter=readSupporter(data.supporter);
     importPlan={fresh,entries,base:JSON.stringify(existing),supporter,retain};
-    output.innerHTML=`<strong>将导入 ${fresh.length} 场比赛和 ${allMedia(fresh).length} 个附件</strong>
-      ${presets.length ? '<p>其中包含 '+presets.length+' 场尚未编辑的预填记录，将用备份中的内容恢复。</p>' : ''}
-      <p>已存在 ${skipped.length} 场，导入时会跳过。${!fresh.length ? "没有需要新增的比赛。" : ""}</p>
+    output.innerHTML=`<strong>${tr("将导入")} · ${qty(fresh.length,"match")} · ${qty(allMedia(fresh).length,"file")}</strong>
+      ${presets.length ? '<p>'+tr("其中包含 {0} 场尚未编辑的预填记录，将用备份中的内容恢复。",presets.length)+'</p>' : ''}
+      <p>${tr("已存在 {0} 场，导入时会跳过。",skipped.length)}${!fresh.length ? tr("没有需要新增的比赛。") : ""}</p>
       ${fresh.slice(0,3).map(m=>`<p>${esc(m.date)} · ${esc(matchup(m))}</p>`).join("")}
-      ${supporter && fresh.length ? `<label class="restore-style"><input id="restore-style" type="checkbox" ${albums.supporter ? "" : "checked"}>一并恢复外观 · ${esc(clubFor(supporter).name)} · ${editions[supporter.edition]} · ${artStyles[supporter.cardStyle]}</label>` : ""}
-      ${fresh.length ? action("import-album","确认导入我的卡册","dark") : ""}`;
+      ${supporter && fresh.length ? `<label class="restore-style"><input id="restore-style" type="checkbox" ${albums.supporter ? "" : "checked"}>${tr("一并恢复外观")} · ${esc(clubFor(supporter).name)} · ${editions()[supporter.edition]} · ${artStyles()[supporter.cardStyle]}</label>` : ""}
+      ${fresh.length ? action("import-album",tr("确认导入我的卡册"),"dark") : ""}`;
   });
 }
 function restoreAlbum() {
@@ -2745,7 +3271,7 @@ function restoreAlbum() {
     const {fresh,entries,base,supporter,retain}=importPlan;
     const useStyle=modal.querySelector("#restore-style")?.checked;
     importPlan=null;
-    output.textContent="正在恢复卡册…";
+    output.textContent=tr("正在恢复卡册…");
     const additions=new Map();
     for (const f of allMedia(fresh)) {
       const {blob}=entries.get(archiveName(f));
@@ -2755,7 +3281,7 @@ function restoreAlbum() {
     await writeMedia(additions);
     try {
       const latest=loadAlbums();
-      if (JSON.stringify(latest.personal)!==base) throw new Error("卡册已在其他窗口更新，请重新选择备份。");
+      if (JSON.stringify(latest.personal)!==base) throw new Error(tr("卡册已在其他窗口更新，请重新选择备份。"));
       latest.personal=[...retain,...fresh].sort(byNewest);
       if (useStyle && supporter) latest.supporter=supporter;
       localStorage.setItem(storageKey,JSON.stringify(latest));
@@ -2771,7 +3297,7 @@ function restoreAlbum() {
     modal.close();
     if (active.route!=="album") location.hash="album";
     else refresh();
-    announce(`已恢复 ${fresh.length} 场比赛和 ${additions.size} 个附件。`);
+    announce(`${tr("已恢复")} · ${qty(fresh.length,"match")} · ${qty(additions.size,"file")}`);
   });
 }
 
@@ -2781,11 +3307,11 @@ function offlineIndex(matches,supporter) {
   const games=[...matches].sort(byNewest);
   const profiles=playerDirectory(games);
   const links=[...profiles.values()].map(p => `<details>
-    <summary>${esc(p.name)} · ${p.versions.length} 场</summary>
+    <summary>${esc(p.name)} · ${qty(p.versions.length,"match")}</summary>
     ${p.versions.map(v => `<a href="#p-${esc(v.key)}">${esc(v.match.date)} · ${esc(matchup(v.match))} ${v.featured ? "★" : ""}</a>`).join("")}
   </details>`).join("");
   const memories=games.map(m=>`<article>
-    <small>${joinInfo([m.date,m.competition,m.season,m.venue,artStyles[artStyleFor(m,supporter || {})]])}</small>
+    <small>${joinInfo([m.date,m.competition,m.season,m.venue,artStyles()[artStyleFor(m,supporter || {})]])}</small>
     <h2>${esc(m.home)}　${esc(shownScore(m) || "vs")}　${esc(m.away)}</h2>
     <b>${esc(seatInfo(m))}</b><p>${esc(m.note)}</p>
     ${m.players.map(p=>`<section id="p-${esc(m.id+":"+p.id)}">
@@ -2797,17 +3323,17 @@ function offlineIndex(matches,supporter) {
         return `${file.type.startsWith("image/") ? `<img src="${url}" loading="lazy" alt="">` : `<video controls playsinline preload="none" src="${url}"></video>`}<a download="${esc(file.name)}" href="${url}">${esc(file.name)}</a>`;
       }).join("")}
     </section>`).join("")}
-    <a href="#start">回到球员索引</a>
+    <a href="#start">${tr("回到球员索引")}</a>
   </article>`).join("");
-  return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="${document.documentElement.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file:">
-    <title>我的观赛记录</title><style>
+    <title>${tr("我的观赛记录")}</title><style>
     body{margin:0 auto;padding:16px;max-width:740px;font:16px/1.65 system-ui,sans-serif;background:${colors.canvas};color:${colors.text};overflow-wrap:anywhere}
     header,article{margin:15px 0;padding:24px;border-radius:16px;background:${colors.surface}}header{color:${colors.accent};background:${colors.ink};border-top:6px solid ${colors.a};border-bottom:6px solid ${colors.b}}
     h1,h2,h3{margin:5px 0}details,section{border-top:1px solid #dce5dc;padding:12px 0}summary{cursor:pointer;font-weight:650}
     a{display:block;color:${colors.link};padding:6px 0}p{white-space:pre-wrap}small{color:${colors.muted};font-size:14px}img,video{max-width:100%;max-height:70vh}section:target{background:${colors.soft}}
-    </style></head><body id="start"><header><h1>我的观赛记录</h1>${games.length} 场比赛 · ${profiles.size} 位球员 · ${cardsFor(games).length} 张比赛卡</header>
-    ${links ? `<article><h2>球员索引</h2>${links}</article>` : ""}${memories}</body></html>`;
+    </style></head><body id="start"><header><h1>${tr("我的观赛记录")}</h1>${qty(games.length,"match")} · ${qty(profiles.size,"player")} · ${qty(cardsFor(games).length,"card")}</header>
+    ${links ? `<article><h2>${tr("球员索引")}</h2>${links}</article>` : ""}${memories}</body></html>`;
 }
 
 const matchKeys = ["date", "home", "away", "competition", "season", "venue", "homeScore", "awayScore", "seat", "company", "note", "cardStyle"];
@@ -2841,7 +3367,7 @@ function inputField(label, key, value, { optional = false, type = "text", max = 
   const list = hints[key] ? ` list="${hints[key]}"` : "";
   const limits = type === "date" ? ` min="0001-01-01" max="${localDate()}"` : type === "number" ? ' min="0" max="99" inputmode="numeric"' :
     type === "text" ? ` maxlength="${max}"` : "";
-  return `<label class="field"><span>${label}${optional ? " <em>选填</em>" : ""}</span>
+  return `<label class="field"><span>${label}${optional ? ` <em>${tr("选填")}</em>` : ""}</span>
     <input type="${type}" name="${key}" value="${esc(value)}"${list}${limits}${optional ? "" : " required"} placeholder="${esc(placeholder)}"></label>`;
 }
 
@@ -2861,66 +3387,66 @@ function renderFixtureFields() {
   const previous = albums.personal;
   const hints = {teams: previous.flatMap(m => [m.home, m.away]), venues: previous.map(m => m.venue),
     competitions: previous.map(m => m.competition), seasons: previous.map(m => m.season)};
-  const title = original ? "补录比赛" : editor.reunion ? `又见${editor.reunion.name}` : "记录比赛";
-  showModal(`${modalHeader(title, `我的卡册 · 比赛信息`)}
+  const title = original ? tr("补录比赛") : editor.reunion ? `${tr("又见{0}",editor.reunion.name)}` : tr("记录比赛");
+  showModal(`${modalHeader(title, `${tr("我的卡册 · 比赛信息")}`)}
     <form id="match-form" class="editor-form">
       <div class="modal-body">
         ${!original ? teamShortcut() : ""}
         ${Object.entries(hints).map(([id, entries]) => `<datalist id="${id}">${[...new Set(entries.filter(Boolean))].map(item => `<option value="${esc(item)}"></option>`).join("")}</datalist>`).join("")}
         <div class="field-grid">
-          ${inputField("主队", "home", fields.home, { max: 65 })}
-          ${inputField("客队", "away", fields.away, { max: 65 })}
-          ${inputField("观赛日期", "date", fields.date, { type: "date" })}
-          ${inputField("球场", "venue", fields.venue, { optional: true })}
-          ${inputField("赛事", "competition", fields.competition, { optional: true, placeholder: "例如 城际联赛" })}
-          ${inputField("赛季", "season", fields.season, { optional: true, max: 24, placeholder: "例如 2024/25" })}
-          <div class="field span-all"><span>比分 <em>选填</em></span><div class="score-fields">
-            <input type="number" min="0" max="99" inputmode="numeric" name="homeScore" aria-label="主队进球" value="${esc(fields.homeScore)}">
-            <span>∶</span><input type="number" min="0" max="99" inputmode="numeric" name="awayScore" aria-label="客队进球" value="${esc(fields.awayScore)}"></div></div>
+          ${inputField(tr("主队"), "home", fields.home, { max: 65 })}
+          ${inputField(tr("客队"), "away", fields.away, { max: 65 })}
+          ${inputField(tr("观赛日期"), "date", fields.date, { type: "date" })}
+          ${inputField(tr("球场"), "venue", fields.venue, { optional: true })}
+          ${inputField(tr("赛事"), "competition", fields.competition, { optional: true, placeholder: tr("例如 城际联赛") })}
+          ${inputField(tr("赛季"), "season", fields.season, { optional: true, max: 24, placeholder: tr("例如 2024/25") })}
+          <div class="field span-all"><span>${tr("比分")} <em>${tr("选填")}</em></span><div class="score-fields">
+            <input type="number" min="0" max="99" inputmode="numeric" name="homeScore" aria-label="${tr("主队进球")}" value="${esc(fields.homeScore)}">
+            <span>∶</span><input type="number" min="0" max="99" inputmode="numeric" name="awayScore" aria-label="${tr("客队进球")}" value="${esc(fields.awayScore)}"></div></div>
         </div>
-        <label class="field fixture-art"><span>本场球员卡画风</span><span class="select-wrap"><select name="cardStyle">
-          ${options([["","跟随卡册 · "+artStyles[artStyleFor(null,fanSettings())]], ...Object.entries(artStyles)], fields.cardStyle || "")}
+        <label class="field fixture-art"><span>${tr("本场球员卡画风")}</span><span class="select-wrap"><select name="cardStyle">
+          ${options([["",tr("跟随卡册 ·")+" "+artStyles()[artStyleFor(null,fanSettings())]], ...Object.entries(artStyles())], fields.cardStyle || "")}
         </select></span></label>
         <details class="memory-editor match-memory"${fields.seat || fields.company || fields.note ? " open" : ""}>
-          <summary>那天的看台 · 座位、同行人和回忆</summary>
+          <summary>${tr("那天的看台 · 座位、同行人和回忆")}</summary>
           <div class="field-grid">
-            ${inputField("看台或座位", "seat", fields.seat, {optional: true, placeholder: "例如 南看台 7 排"})}
-            ${inputField("和谁一起", "company", fields.company, {optional: true})}
-            <label class="field span-all"><span>整场比赛的回忆</span>
-            <textarea name="note" rows="3" maxlength="1600" placeholder="进场时、散场后，或任何想记住的事">${esc(fields.note)}</textarea></label>
+            ${inputField(tr("看台或座位"), "seat", fields.seat, {optional: true, placeholder: tr("例如 南看台 7 排")})}
+            ${inputField(tr("和谁一起"), "company", fields.company, {optional: true})}
+            <label class="field span-all"><span>${tr("整场比赛的回忆")}</span>
+            <textarea name="note" rows="3" maxlength="1600" placeholder="${tr("进场时、散场后，或任何想记住的事")}">${esc(fields.note)}</textarea></label>
           </div>
-          <p class="help">这段回忆会出现在本场所有球员的详情里。</p>
+          <p class="help">${tr("这段回忆会出现在本场所有球员的详情里。")}</p>
         </details>
         ${formFeedback()}
       </div>
-      <div class="modal-actions"><span></span><button type="submit" class="button primary">下一步 · 选球员</button></div>
+      <div class="modal-actions"><span></span><button type="submit" class="button primary">${tr("下一步 · 选球员")}</button></div>
     </form>`);
 }
 
 function rowSelect(label, key, entries, value) {
-  return `<label class="field"><span>${label}</span><span class="select-wrap"><select name="${key}" required>${options([["", "请选择"], ...entries], value || "")}</select></span></label>`;
+  return `<label class="field"><span>${label}</span><span class="select-wrap"><select name="${key}" required>${options([["", tr("请选择")], ...entries], value || "")}</select></span></label>`;
 }
 
 function attachmentList(row) {
-  return row.media.map(file => `<li><span>${esc(file.name)}</span><button type="button" class="remove" data-action="remove-media" data-key="${esc(file.id)}">移除附件</button></li>`).join("");
+  return row.media.map(file => `<li><span>${esc(file.name)}</span><button type="button" class="remove" data-action="remove-media" data-key="${esc(file.id)}">${tr("移除附件")}</button></li>`).join("");
 }
 
 function playerRow(row) {
   const teams = [["home", editor.fields.home], ["away", editor.fields.away]];
-  const title = row.name || "登场球员";
+  const title = row.name || tr("登场球员");
   return `<section class="roster-row" data-row="${esc(row.rowId)}">
-    <div class="row-heading"><span data-row-name>${esc(title)}</span><button type="button" class="remove" data-action="remove-player">移除球员</button></div>
+    <div class="row-heading"><span data-row-name>${esc(title)}</span><button type="button" class="remove" data-action="remove-player">${tr("移除球员")}</button></div>
     <div class="field-grid">
-      ${inputField("球员姓名", "name", row.name, { max: 80 })}
-      ${rowSelect("本场球队", "side", teams, row.side)}
-      ${rowSelect("出场方式", "role", Object.entries(roleLabels), row.role)}
-      ${rowSelect("当场球衣", "kit", Object.entries(kitLabels), row.kit)}
+      ${inputField(tr("球员姓名"), "name", row.name, { max: 80 })}
+      ${rowSelect(tr("本场球队"), "side", teams, row.side)}
+      ${rowSelect(tr("出场方式"), "role", Object.entries(roleLabels()), row.role)}
+      ${rowSelect(tr("当场球衣"), "kit", Object.entries(kitLabels()), row.kit)}
       <div class="span-all" data-kit-note${row.kit === "other" ? "" : " hidden"}>
-        ${inputField("球衣名称", "kitNote", row.kitNote, { optional: row.kit !== "other", max: 48 })}
+        ${inputField(tr("球衣名称"), "kitNote", row.kitNote, { optional: row.kit !== "other", max: 48 })}
       </div>
-      ${inputField("进球", "goals", row.goals, { optional: true, type: "number" })}
-      ${inputField("助攻", "assists", row.assists, { optional: true, type: "number" })}
-      ${inputField("球衣号码", "number", row.number, { optional: true, type: "number" })}
+      ${inputField(tr("进球"), "goals", row.goals, { optional: true, type: "number" })}
+      ${inputField(tr("助攻"), "assists", row.assists, { optional: true, type: "number" })}
+      ${inputField(tr("球衣号码"), "number", row.number, { optional: true, type: "number" })}
     </div>
     ${memoryFields(row)}
   </section>`;
@@ -2928,13 +3454,13 @@ function playerRow(row) {
 
 function memoryFields(row, open = false) {
   return `    <details class="memory-editor"${open || row.memory || row.media.length ? " open" : ""}>
-      <summary>照片、实况与短视频</summary>
-      <label class="field"><span>我的现场回忆 <em>选填</em></span>
-        <textarea name="memory" rows="3" maxlength="1600" placeholder="记下这个球员让你印象最深的时刻">${esc(row.memory)}</textarea>
+      <summary>${tr("照片、实况与短视频")}</summary>
+      <label class="field"><span>${tr("我的现场回忆")} <em>${tr("选填")}</em></span>
+        <textarea name="memory" rows="3" maxlength="1600" placeholder="${tr("记下这个球员让你印象最深的时刻")}">${esc(row.memory)}</textarea>
       </label>
-      <label class="field media-input"><span>添加照片或短视频</span><input type="file" accept="image/*,video/*,.heic,.heif,.mov" multiple data-upload></label>
-      <label class="cover-choice"><input type="checkbox" name="photoCover"${row.photoCover ? " checked" : ""}>用第一张现场照片做本场卡面</label>
-      <p class="help">不勾选就保留插画，照片仍会出现在回忆里。实况请同时选照片和配套视频，同名文件会组合回看。</p>
+      <label class="field media-input"><span>${tr("添加照片或视频")}</span><input type="file" accept="image/*,video/*,.heic,.heif,.mov" multiple data-upload></label>
+      <label class="cover-choice"><input type="checkbox" name="photoCover"${row.photoCover ? " checked" : ""}>${tr("用第一张现场照片做本场卡面")}</label>
+      <p class="help">${tr("不勾选就保留插画，照片仍会出现在回忆里。实况请同时选照片和配套视频，同名文件会组合回看。")}</p>
       <ul class="attachment-list">${attachmentList(row)}</ul>
     </details>`;
 }
@@ -2946,10 +3472,10 @@ function editMemory(key) {
   const row = players.find(p => p.id === card.id);
   editor = { original: card.match, fields: card.match, playerId: card.id,
     players, pending: new Map(), saving: false, memoryOnly: true };
-  showModal(`${modalHeader(`我和${card.name}`, `${card.match.date} · ${matchup(card.match)}`)}
+  showModal(`${modalHeader(`${tr("我和{0}",card.name)}`, `${dateStamp(card.match.date)} · ${matchup(card.match)}`)}
     <form id="roster-form" class="editor-form">
       <div class="modal-body" data-row="${esc(row.rowId)}">${memoryFields(row, true)}${formFeedback()}</div>
-      <div class="modal-actions"><span></span><button type="submit" class="button primary">保存回忆</button></div>
+      <div class="modal-actions"><span></span><button type="submit" class="button primary">${tr("保存回忆")}</button></div>
     </form>`, '[name="memory"]');
 }
 
@@ -2957,29 +3483,29 @@ function directoryOptions() {
   const { players } = editor;
   const existing = new Set(players.map(player => player.id));
   const candidates = [...playerDirectory(albums.personal).values()].filter(player => !existing.has(player.id));
-  return options([["", "选择已收录球员"], ...candidates.map(player => [player.id, `${player.name} · ${player.team}`])], "");
+  return options([["", tr("选择已收录球员")], ...candidates.map(player => [player.id, `${player.name} · ${player.team}`])], "");
 }
 
 function renderRoster(note = "") {
   const { original, fields, players, playerId } = editor;
   const focusRow = playerId && players.find(row => row.id === playerId);
-  showModal(`${modalHeader(original ? "补录登场球员" : "选择登场球员", `我的卡册 · 球员与表现`)}
+  showModal(`${modalHeader(original ? tr("补录登场球员") : tr("选择登场球员"), `${tr("我的卡册 · 球员与表现")}`)}
     <form id="roster-form" class="editor-form">
       <div class="modal-body">
-        <div class="fixture-strip"><strong>${esc(matchup(fields))}</strong><span>${joinInfo([fields.date, fields.competition, fields.season, artStyles[artStyleFor(fields,fanSettings())]])}</span></div>
+        <div class="fixture-strip"><strong>${esc(matchup(fields))}</strong><span>${joinInfo([fields.date, fields.competition, fields.season, artStyles()[artStyleFor(fields,fanSettings())]])}</span></div>
         ${note ? `<p class="fixture-note help">${esc(note)}</p>` : ""}
-        <p class="help">只加入实际登场的球员，按他当场穿的球衣填写。进球和助攻可留空。</p>
+        <p class="help">${tr("只加入实际登场的球员，按他当场穿的球衣填写。进球和助攻可留空。")}</p>
         <div class="roster-tools">
-          ${action("add-player", plus + " 添加球员", "outline compact")}
-          <label class="field" id="known-player-label"><span>从卡册加入</span><span class="select-wrap"><select id="known-player">${directoryOptions()}</select></span></label>
+          ${action("add-player", plus + " "+tr("添加球员"), "outline compact")}
+          <label class="field" id="known-player-label"><span>${tr("从卡册加入")}</span><span class="select-wrap"><select id="known-player">${directoryOptions()}</select></span></label>
         </div>
         <div id="shortcuts"></div><div class="roster-rows">${players.map(playerRow).join("")}</div>
         ${formFeedback()}
       </div>
       <div class="modal-actions">
-        ${action("editor-back", "返回比赛信息", "outline compact")}
-        <div class="modal-actions-group"><small id="roster-count">${players.length} 位球员</small>
-          <button type="submit" class="button primary">保存比赛</button></div>
+        ${action("editor-back", tr("返回比赛信息"), "outline compact")}
+        <div class="modal-actions-group"><small id="roster-count">${qty(players.length,"player")}</small>
+          <button type="submit" class="button primary">${tr("保存比赛")}</button></div>
       </div>
     </form>`, focusRow ? `[data-row="${focusRow.rowId}"] [name="goals"]` : "#modal-title");
   updateRosterControls();
@@ -2993,10 +3519,10 @@ function updateRosterControls() {
   const quick = [...playerDirectory(albums.personal).values()].filter(player =>
     !players.some(row => row.id === player.id) && teams.some(team => player.teams.has(team))).slice(0, 6);
   modal.querySelector("#shortcuts").innerHTML = quick.length
-    ? `<p class="help">这两队里你见过的球员</p>${quick.map(p => keyed("quick-player", p.id, "+ " + esc(p.name), "outline compact")).join("")}` : "";
+    ? `<p class="help">${tr("这两队里你见过的球员")}</p>${quick.map(p => keyed("quick-player", p.id, "+ " + esc(p.name), "outline compact")).join("")}` : "";
   select.innerHTML = directoryOptions();
   modal.querySelector("#known-player-label").hidden = select.options.length === 1;
-  modal.querySelector("#roster-count").textContent = `${editor.players.length} 位球员`;
+  modal.querySelector("#roster-count").textContent = `${qty(editor.players.length,"player")}`;
 }
 
 function addPlayer(id) {
@@ -3039,7 +3565,7 @@ function addAttachments(input, row) {
   }
   input.value = "";
   input.closest("[data-row]").querySelector(".attachment-list").innerHTML = attachmentList(row);
-  if (skipped) reportEditorError("附件只支持照片和视频文件。");
+  if (skipped) reportEditorError(tr("附件只支持照片和视频文件。"));
 }
 
 function removeAttachment(button) {
@@ -3057,7 +3583,7 @@ function handleEditorInput(event) {
   const row = getEditedRow(field);
   if (!row || !rowKeys.includes(field.name)) return;
   row[field.name] = field.value;
-  if (field.name === "name") field.closest("[data-row]").querySelector("[data-row-name]").textContent = field.value || "登场球员";
+  if (field.name === "name") field.closest("[data-row]").querySelector("[data-row-name]").textContent = field.value || tr("登场球员");
 }
 
 function handleEditorChange(event) {
@@ -3100,27 +3626,27 @@ function nextEditorStep(form) {
   const fields = takeMatchFields(form);
   for (const key of ["home", "away"]) {
     if (!fields[key]) {
-      reportEditorError("请填写双方球队。");
+      reportEditorError(tr("请填写双方球队。"));
       form.elements.namedItem(key).focus();
       return;
     }
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date) || fields.date > localDate()) {
-    reportEditorError("请选择已到场观看的比赛日期。");
+    reportEditorError(tr("请选择已到场观看的比赛日期。"));
     return;
   }
   if (clubToken(fields.home) === clubToken(fields.away)) {
-    reportEditorError("主队和客队需要是不同球队。");
+    reportEditorError(tr("主队和客队需要是不同球队。"));
     return;
   }
   if ((fields.homeScore === "") !== (fields.awayScore === "")) {
-    reportEditorError("请填写双方比分，或将比分都留空。");
+    reportEditorError(tr("请填写双方比分，或将比分都留空。"));
     return;
   }
   for (const key of ["homeScore","awayScore"]) if (known(fields[key])) fields[key] = String(Number(fields[key]));
   const duplicate = matchingFixture(albums.personal, fields);
   if (duplicate && editor.original && duplicate.id !== editor.original.id) {
-    reportEditorError("这一天的同一对阵已录过。请打开那一场补录。");
+    reportEditorError(tr("这一天的同一对阵已录过。请打开那一场补录。"));
     return;
   }
   if (duplicate && !editor.original) {
@@ -3131,7 +3657,7 @@ function nextEditorStep(form) {
       cardStyle:fields.cardStyle || duplicate.cardStyle || ""
     };
     editor.players = duplicate.players.map(editableCard);
-    openMatchRoster("已找到同一场比赛。保存时会更新原卡。");
+    openMatchRoster(tr("已找到同一场比赛。保存时会更新原卡。"));
     return;
   }
   editor.fields = fields;
@@ -3152,7 +3678,7 @@ function cleanPlayers(players) {
     if (cleanRow.kit !== "other") cleanRow.kitNote = "";
     if (!cleanRow.name || !cleanRow.side || !cleanRow.kit || !cleanRow.role ||
         (cleanRow.kit === "other" && !cleanRow.kitNote)) {
-      throw new Error("请填写每位球员的姓名、球队、出场方式和球衣。");
+      throw new Error(tr("请填写每位球员的姓名、球队、出场方式和球衣。"));
     }
     return cleanRow;
   });
@@ -3167,7 +3693,7 @@ async function saveFixture(form) {
   error.hidden = true;
   const controls = [...form.querySelectorAll("button,input,select,textarea")].filter(element => !element.disabled);
   for (const control of controls) control.disabled = true;
-  submit.textContent = "保存中…";
+  submit.textContent = tr("保存中…");
 
   let written = [];
   let changes;
@@ -3183,7 +3709,7 @@ async function saveFixture(form) {
     const id = current.original?.id;
     const record = matches.find(match => match.id === id);
     if (id && JSON.stringify(record) !== JSON.stringify(current.original)) {
-      throw new Error("这场比赛在另一个页面更新了。请重新打开该场比赛再补录。");
+      throw new Error(tr("这场比赛在另一个页面更新了。请重新打开该场比赛再补录。"));
     }
     const players = resolvePlayers(matches, current.fields, rows);
     const fields = Object.fromEntries(matchKeys.map(key => [key, key === "note" ? (current.fields[key] || "") : clean(current.fields[key])]));
@@ -3197,13 +3723,13 @@ async function saveFixture(form) {
     writeMedia(new Map(), removed).catch(() => {});
   } catch (problem) {
     if (written.length) writeMedia(new Map(), written).catch(() => {});
-    const message = problem instanceof DOMException ? "这次未能保存。请检查浏览器的存储权限和剩余空间。" : (problem.message || "暂时无法保存。");
+    const message = problem instanceof DOMException ? tr("这次未能保存。请检查浏览器的存储权限和剩余空间。") : (problem.message || tr("暂时无法保存。"));
     reportEditorError(message);
     return;
   } finally {
     current.saving = false;
     for (const control of controls) control.disabled = false;
-    submit.textContent = current.memoryOnly ? "保存回忆" : "保存比赛";
+    submit.textContent = current.memoryOnly ? tr("保存回忆") : tr("保存比赛");
   }
 
   editor = null;
@@ -3222,7 +3748,7 @@ async function saveFixture(form) {
   } else {
     refresh();
   }
-  if (!modal.open) announce(current.original ? `已更新比赛 · ${changes.fixture.players.length} 张卡` : `比赛已保存 · ${changes.fixture.players.length} 张卡`);
+  if (!modal.open) announce(current.original ? `${tr("已更新比赛")} · ${qty(changes.fixture.players.length,"card")}` : `${tr("比赛已保存")} · ${qty(changes.fixture.players.length,"card")}`);
 }
 
 function handleEditorSubmit(event) {
@@ -3306,14 +3832,15 @@ function setupClub(){
  const root=document.documentElement;
  const colors=clubConfig.colors;
  for(const [key,value] of Object.entries({red:colors.garnet,blue:colors.blue,gold:colors.gold,night:colors.night}))root.style.setProperty("--"+key,value);
- document.title="我的"+clubConfig.team+"现场";
+ document.querySelector('meta[name="description"]').content=tr("记录亲眼看过的比赛和球员，翻看每一次现场的球员卡。");
+ document.title=clubConfig.team+" · "+tr("我的现场");
 }
 function masthead(matches){
  const count=statistics(matches);
  return `<header class="panorama">
-  <div class="mast-copy"><div class="mast-top">${esc(clubConfig.city)}　/　现场收藏</div>
-  <h1>${esc(clubConfig.team)} · 我的现场</h1>
-  <div class="mast-totals">${["场比赛","位球员","张卡片"].map((item,i)=>`<span><b>${count[i]}</b> ${item}</span>`).join("")}</div></div>
+  <div class="mast-copy"><div class="mast-top">${esc(clubConfig.city)}　/　${tr(albumData.fictional?"虚构示例":"现场收藏")}</div>
+  <h1>${esc(clubConfig.team)} · ${tr("我的现场")}</h1>
+  <div class="mast-totals">${["match","player","card"].map((item,i)=>`<span><b>${count[i]}</b> ${qty(count[i],item,true)}</span>`).join("")}</div></div>
   <div class="mast-stamp">${clubConfig.stadium?esc(clubConfig.stadium)+"　◆":""} ${esc(clubConfig.code)}</div>
  </header>`;
 }
@@ -3321,12 +3848,12 @@ function renderAlbum(){
  const matches=getMatches();
  main.innerHTML=`${masthead(matches)}
  <div class="shelf-heading">
-  <h2 id="album-title">球员卡册</h2>
+  <h2 id="album-title">${tr("球员卡册")}</h2>
   <div class="shelf-tools">${gallerySwitch()}
-  <label class="album-search"><input type="search" id="player-filter" maxlength="80" aria-label="搜索球员" placeholder="搜索球员" value="${esc(active.filter)}"></label></div>
+  <label class="album-search"><input type="search" id="player-filter" maxlength="80" aria-label="${tr("搜索球员")}" placeholder="${tr("搜索球员")}" value="${esc(active.filter)}"></label></div>
  </div>
  <div class="binder${wallMode?' all-cards':''}"><div id="gallery"></div><div id="spotlight" hidden></div></div>
- <section class="live-list"><div class="subheading"><h2>最近的现场</h2><a href="#matches">全部比赛 ›</a></div>${matchRows(matches.slice(0,3))}</section>`;
+ <section class="live-list"><div class="subheading"><h2>${tr("最近的现场")}</h2><a href="#matches">${tr("全部比赛 ›")}</a></div>${matchRows(matches.slice(0,3))}</section>`;
  renderGallery();
 }
 function showSpotlight(profile){
@@ -3335,19 +3862,25 @@ function showSpotlight(profile){
  spot.hidden=false;
  spot.innerHTML=`<div class="spothead"><div>
    <div class="latin">${esc(title)}</div><h2>${esc(card.name)} <span>#${esc(card.number||"–")}</span></h2></div>
-   <button class="open-profile" data-action="story" data-key="${esc(card.key)}">球员详情 ${chevron()}</button></div>
+   <button class="open-profile" data-action="story" data-key="${esc(card.key)}">${tr("球员详情")} ${chevron()}</button></div>
    ${career(profile.versions)}
-   <div class="quick-paint"><div class="mini-head"><b>卡片画风</b><small>封面场次 · ${dateStamp(card.match.date)}</small></div>
+   <div class="quick-paint"><div class="mini-head"><b>${tr("卡片画风")}</b><small>${tr("封面场次")} · ${dateStamp(card.match.date)}</small></div>
    ${styleChoices(card,style,"instant-art")}</div>
-   <div class="appearances"><div class="mini-head"><b>逐场表现</b><small>点开添加照片或视频</small></div>
+   <div class="appearances"><div class="mini-head"><b>${tr("逐场表现")}</b><small>${tr("点开添加照片或视频")}</small></div>
    ${profile.versions.map(row=>momentButton(row)).join("")}</div>`;
+}
+function compactCompetition(name){
+ if(!name)return tr("待补")
+ if(name.length<=16&&name.split(/\s+/u).every(w=>w.length<=9))return name
+ const parts=name.split(/\s+/u)
+ return parts.length>1?parts.map(word=>word[0]).join('').slice(0,6).toUpperCase():name.slice(0,6)
 }
 function momentButton(card){
  const m=card.match, n=card.media?.length||0;
  return `<button type="button" class="moment" data-action="moment" data-key="${esc(card.key)}">
- <span class="competition">${esc((m.competition||"待补").slice(0,6))}</span>
+ <span class="competition" title="${esc(m.competition||tr("待补"))}">${esc(compactCompetition(m.competition))}</span>
  <span><b>${esc(m.home)} <em>${shownScore(m)||"vs"}</em> ${esc(m.away)}</b>
- <small>${dateStamp(m.date)}　${performanceLine(card).replaceAll("进球","球").replaceAll("助攻","助")}</small></span>
+ <small>${dateStamp(m.date)}　${performanceText(card)}</small></span>
  <span class="cam">${n||""}${cameraIcon}</span>${chevron()}</button>`;
 }
 function instantArt(style){
@@ -3363,32 +3896,32 @@ function instantArt(style){
   localStorage.setItem(storageKey,JSON.stringify(fresh));albums=fresh;
   renderGallery();
   main.querySelector('[data-action="instant-art"][data-key="'+style+'"]')?.focus({preventScroll:true});
-  announce(dateStamp(fixture.date)+" · 本场卡片已换为"+artStyles[style]);
- }catch{announce("请刷新后重试，或检查本机存储权限。")}
+  announce(dateStamp(fixture.date)+" · "+tr("本场卡片已换为")+artStyles()[style]);
+ }catch{announce(tr("请刷新后重试，或检查本机存储权限。"))}
 }
 function safeLink(label,url){
  try{const u=new URL(url);if(u.protocol==="https:")return `<a class="source-url" rel="noopener noreferrer" target="_blank" href="${esc(u.href)}">${esc(label)} ↗</a>`}catch{}
  return "";
 }
 function showAlbumOptions(){
- showModal(`${modalHeader("卡册选项")}
+ showModal(`${modalHeader(tr("卡册选项"))}
  <div class="modal-body album-options">
-  <button type="button" data-action="template">查看三种卡片画风 ${chevron()}</button>
-  <button type="button" data-action="backup">备份与恢复 ${chevron()}</button>
+  <button type="button" data-action="template">${tr("查看三种卡片画风")} ${chevron()}</button>
+  <button type="button" data-action="backup">${tr("备份与恢复")} ${chevron()}</button>
  </div>`);
 }
 async function templatePreview(){
  const row=[...playerDirectory(getMatches()).values()].sort(rankPlayers).slice(0,3).map(p=>p.cover);
- showModal(`${modalHeader("三种卡片画风")}<div class="modal-body sample-art"><p class="help">${row.length?"卡面采用风格化插画，可在单场回忆里换上自己的照片。":"补录登场球员后即可对比画风。"}</p>
- ${Object.keys(artStyles).map(style=>`<div><b>${artStyles[style]}</b>${row.map(p=>`<img src="${printDesign(p,style).art}" alt="${esc(p.name)}的${artStyles[style]}">`).join("")}</div>`).join("")}
- </div><div class="modal-actions">${action("about","返回","text")}</div>`);
+ showModal(`${modalHeader(tr("三种卡片画风"))}<div class="modal-body sample-art"><p class="help">${row.length?tr("卡面采用风格化插画，可在单场回忆里换上自己的照片。"):tr("补录登场球员后即可对比画风。")}</p>
+ ${Object.keys(artStyles()).map(style=>`<div><b>${artStyles()[style]}</b>${row.map(p=>`<img src="${printDesign(p,style).art}" alt="${esc(p.name)} · ${artStyles()[style]}">`).join("")}</div>`).join("")}
+ </div><div class="modal-actions">${action("about",tr("返回"),"text")}</div>`);
 }
 
 function renderMatches(){
  main.innerHTML=`<div class="matches-view">
-   <header class="inner-head"><h1>比赛记录</h1><span>到场 ${getMatches().length} 场</span></header>
-   <input class="match-search" id="match-search" type="search" aria-label="查找比赛" placeholder="搜索比赛、球员、球场或回忆">
-   <section class="panel" id="match-results" aria-label="比赛列表"></section>
+   <header class="inner-head"><h1>${tr("比赛记录")}</h1><span>${tr("到场 {0} 场",getMatches().length)}</span></header>
+   <input class="match-search" id="match-search" type="search" aria-label="${tr("查找比赛")}" placeholder="${tr("搜索比赛、球员、球场或回忆")}">
+   <section class="panel" id="match-results" aria-label="${tr("比赛列表")}"></section>
  </div>`;
  filterMatches();
 }
@@ -3401,23 +3934,23 @@ function gameHeading(m){
  const event=getEvent(m);
  return `<div class="game-banner"><small>${joinInfo([dateStamp(m.date),m.competition,m.season])}</small>
  <h3>${esc(m.home)} <strong>${shownScore(m)||"vs"}</strong> ${esc(m.away)}</h3>
- <small>${joinInfo([m.venue,event?.attendance&&"现场 "+event.attendance+" 人"])}</small></div>`;
+ <small>${joinInfo([m.venue,event?.attendance&&tr("现场 {0} 人",event.attendance)])}</small></div>`;
 }
 function provenance(event){
  if(!event?.links?.length)return "";
- return `<details class="sources"><summary>赛况来源</summary><p>只统计实际登场的球员。未核实的数据留空，后续手动补录仅存于本机。</p>
+ return `<details class="sources"><summary>${tr("赛况来源")}</summary><p>${tr("只统计实际登场的球员。未核实的数据留空，后续手动补录仅存于本机。")}</p>
  ${event.links.map(([label,url])=>safeLink(label,url)).join("")}</details>`;
 }
 function viewGame(m){
- showModal(`${modalHeader("现场记录",[m.competition,m.date].filter(Boolean).join(" · "))}
+ showModal(`${modalHeader(tr("现场记录"),[m.competition,m.date].filter(Boolean).join(" · "))}
  <div class="modal-body gamepage">
   ${gameHeading(m)}${provenance(getEvent(m))}
-  ${seatInfo(m)||m.note?`<section class="match-note"><b>${esc(seatInfo(m)||"现场笔记")}</b><p>${esc(m.note)}</p></section>`:""}${styleEntry(cardsFor([m])[0],true)}
-  <div class="subheading"><h3>已收录的登场球员</h3><small>${m.players.length} 人</small></div>
+  ${seatInfo(m)||m.note?`<section class="match-note"><b>${esc(seatInfo(m)||tr("现场笔记"))}</b><p>${esc(m.note)}</p></section>`:""}${styleEntry(cardsFor([m])[0],true)}
+  <div class="subheading"><h3>${tr("已收录的登场球员")}</h3><small>${qty(m.players.length,"player")}</small></div>
   <div class="sides">${["home","away"].map(side=>keyed('filter-team',side,esc(m[side])+" · "+m.players.filter(p=>p.side===side).length,"text compact")).join("")}</div>
   <div id="squad-rows"></div>
   </div><div class="modal-actions">
-  ${keyed("edit-match",m.id,"补录比赛","outline compact")}${action("close-modal","完成","primary compact")}</div>`);
+  ${keyed("edit-match",m.id,tr("补录比赛"),"outline compact")}${action("close-modal",tr("完成"),"primary compact")}</div>`);
  const list=modal.querySelector("#squad-rows");
  list.game=m;
  const fav=teamSide(m);
@@ -3431,42 +3964,42 @@ function filterTeam(side){
  }
  const tag=box.preview?"div":"button";
  box.innerHTML=cardsFor([m]).filter(p=>p.side===side).sort((a,b)=>a.role===b.role?Number(a.number)-Number(b.number):Number(a.role!=="starter")-Number(b.role!=="starter")).map(p=>`<${tag} class="squad-player" ${box.preview?"":'data-action="story" data-key="'+esc(p.key)+'"'}>
- ${cardThumb(p)}<span><b>${esc(p.name)}</b> <small>#${esc(p.number||"–")}</small><small>${performanceLine(p)}</small></span>${p.media?.length?cameraIcon:""}${box.preview?"":chevron()}</${tag}>`).join("")||'<p class="help">该队尚无已收录球员，可点「补录比赛」添加。</p>';
+ ${cardThumb(p)}<span><b>${esc(p.name)}</b> <small>#${esc(p.number||"–")}</small><small>${performanceLine(p)}</small></span>${p.media?.length?cameraIcon:""}${box.preview?"":chevron()}</${tag}>`).join("")||`<p class="help">${tr("该队尚无已收录球员，可点「补录比赛」添加。")}</p>`;
 }
 function showDetails(key){
  const profile=playerDirectory(getMatches()).get(key?cardByKey(key)?.id:active.player);if(!profile)return;
  const {versions}=profile,card=key?versions.find(c=>c.key===key):profile.cover;
  const m=card.match;
- showModal(`${modalHeader(card.name,"现场见过 "+versions.length+" 场")}
+ showModal(`${modalHeader(card.name,tr("现场见过 {0} 场",versions.length))}
  <div class="modal-body portrait-page">
   ${career(versions)}
-  <div class="date-rail" aria-label="逐场切换">${versions.map(v=>`<button data-action="switch-version" data-key="${esc(v.key)}" aria-pressed="${v.key===card.key}">${dateStamp(v.match.date)} · ${esc(v.match[v.side==="home"?"away":"home"])}</button>`).join("")}</div>
+  <div class="date-rail" aria-label="${tr("逐场切换")}">${versions.map(v=>`<button data-action="switch-version" data-key="${esc(v.key)}" aria-pressed="${v.key===card.key}">${dateStamp(v.match.date)} · ${esc(v.match[v.side==="home"?"away":"home"])}</button>`).join("")}</div>
   <div class="player-piece">
    ${cardFace(card)}
    <div><small>${joinInfo([m.season,m.competition,m.venue])}</small>
    <h3>${esc(m.home)} <em>${shownScore(m)||"vs"}</em> ${esc(m.away)}</h3>
-   <div class="roleline">${joinInfo([roleLabels[card.role],kitText(card)])}</div>
-   <b>${formatStats(card.goals)} 进球　${formatStats(card.assists)} 助攻</b>
-   
+   <div class="roleline">${joinInfo([roleLabels()[card.role],kitText(card)])}</div>
+   <b>${qty(known(card.goals)?card.goals:"—","goal")}　${qty(known(card.assists)?card.assists:"—","assist")}</b>
+
    </div>
   </div>
   <section class="mem-block">
-   <div class="subheading"><h3>现场回忆</h3>${keyed("memory-edit",card.key,cameraIcon+(card.memory||card.media?.length?" 编辑回忆":" 加照片或视频"),"primary compact")}</div>
+   <div class="subheading"><h3>${tr("现场回忆")}</h3>${keyed("memory-edit",card.key,cameraIcon+(card.memory||card.media?.length?" "+tr("编辑回忆"):" "+tr("加照片或视频")),"primary compact")}</div>
    ${seatInfo(m)?`<small>${esc(seatInfo(m))}</small>`:""}
    ${m.note?`<p>${esc(m.note)}</p>`:""}${card.memory?`<p class="memory-text">${esc(card.memory)}</p>`:""}
-   ${m.note||card.memory||card.media?.length?"":`<p class="help">把那一刻留在这场比赛里。 支持照片、实况照片的配套视频和短片。</p>`}
+   ${m.note||card.memory||card.media?.length?"":`<p class="help">${tr("把那一刻留在这场比赛里。 支持照片、实况照片的配套视频和短片。")}</p>`}
    <div class="media-grid" id="detail-media"></div>
   </section>
   ${styleEntry(card)}
-  <div class="profile-actions">${keyed("feature",card.key,card.featured?"★ 已是封面 · 取消":"☆ 设为球员卡封面","text compact")}
-   ${keyed("match-view",m.id,"本场阵容与来源 ›","text compact")}</div>
-  <div class="mini-head"><b>逐场表现</b><small>${versions.length} 场</small></div>${versions.map(momentButton).join("")}
+  <div class="profile-actions">${keyed("feature",card.key,card.featured?tr("★ 已是封面 · 取消"):tr("☆ 设为球员卡封面"),"text compact")}
+   ${keyed("match-view",m.id,tr("本场阵容与来源 ›"),"text compact")}</div>
+  <div class="mini-head"><b>${tr("逐场表现")}</b><small>${qty(versions.length,"match")}</small></div>${versions.map(momentButton).join("")}
   ${provenance(getEvent(m))}
  </div>
  <div class="modal-actions">
- <button class="button outline compact" data-action="edit-match" data-key="${esc(m.id)}" data-player="${esc(card.id)}">补录表现</button>
- ${keyed("reunion",card.key,"再记一场","text compact")}
- ${keyed("souvenir",card.key,"生成纪念卡","primary compact")}</div>`);
+ <button class="button outline compact" data-action="edit-match" data-key="${esc(m.id)}" data-player="${esc(card.id)}">${tr("补录表现")}</button>
+ ${keyed("reunion",card.key,tr("再记一场"),"text compact")}
+ ${keyed("souvenir",card.key,tr("生成纪念卡"),"primary compact")}</div>`);
  const rail=modal.querySelector(".date-rail");rail.scrollLeft=rail.querySelector('[aria-pressed="true"]').offsetLeft-rail.offsetLeft-4;
  hydratePhotos(modal);
  if(card.media?.length)showLiveMedia(card.media);
@@ -3485,15 +4018,15 @@ async function showLiveMedia(entries){
    const image=figure.querySelector("img"),clip=slot.querySelector("video");
    if(!image||!clip||!slot.isConnected)return;
    const toggle=document.createElement("button");
-   toggle.className="live-btn";toggle.textContent="◎ 实况 · 播放";
+   toggle.className="live-btn";toggle.textContent=tr("◎ 实况 · 播放");
    toggle.type="button";clip.muted=true;clip.hidden=true;
-   const reset=()=>{clip.pause();clip.hidden=true;image.hidden=false;toggle.textContent="◎ 实况 · 播放"};
+   const reset=()=>{clip.pause();clip.hidden=true;image.hidden=false;toggle.textContent=tr("◎ 实况 · 播放")};
    clip.onended=reset;
    toggle.onclick=async()=>{if(!clip.hidden)return reset();
-    image.hidden=true;clip.hidden=false;toggle.textContent="◎ 看照片";
-    try{clip.currentTime=0;await clip.play()}catch{reset();toggle.textContent="无法播放 · 可下载原片"}
+    image.hidden=true;clip.hidden=false;toggle.textContent=tr("◎ 看照片");
+    try{clip.currentTime=0;await clip.play()}catch{reset();toggle.textContent=tr("无法播放 · 可下载原片")}
    };
-   clip.onerror=()=>{reset();toggle.textContent="暂不支持，请下载原片";toggle.disabled=true};
+   clip.onerror=()=>{reset();toggle.textContent=tr("暂不支持，请下载原片");toggle.disabled=true};
    figure.prepend(clip);figure.append(toggle,...slot.childNodes);slot.remove();
  });
 }

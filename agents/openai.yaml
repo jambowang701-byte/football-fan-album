@@ -1,4 +1,4 @@
 interface:
-  display_name: "球迷卡册"
-  short_description: "把主队和现场看过的比赛做成可翻阅、可补录和分享的个人球迷卡册"
-  default_prompt: "用 $football-fan-album 根据我的主队和现场看过的比赛制作一份可离线打开的球迷卡册 HTML。"
+  display_name: "Football Fan Album · 球迷卡册"
+  short_description: "把亲历的比赛做成球迷卡册 · English · Español · Polski"
+  default_prompt: "用我的语言和 $football-fan-album 根据我的主队和现场看过的比赛制作一份可离线打开的球迷卡册 HTML。"

@@ -1,11 +1,18 @@
 ---
 name: football-fan-album
-description: 根据用户支持的球队和亲自到场的足球比赛，查证赛况和实际登场球员，生成独立、可离线翻阅的球迷卡册 HTML。用于制作主队主题球星卡、整理现场观赛记录、对比同一球员多场表现、为其他球迷定制个人纪念册。用户只说主队和几场比赛时也可使用。
+description: Build an offline football card album for matches attended in person. Crea un álbum de fútbol. Stwórz album kibica. 根据用户支持的球队和亲自到场的足球比赛，查证赛况和实际登场球员，生成独立、可离线翻阅的球迷卡册 HTML。用于制作主队主题球星卡、整理现场观赛记录、对比同一球员多场表现、为其他球迷定制个人纪念册。用户只说主队和几场比赛时也可使用。
 ---
 
 # 制作我的球迷卡册
 
-交付一份可以直接打开的 HTML。用用户的语言沟通。内置界面为简体中文，支持手机与桌面。按以下流程代办数据整理、建册和检查，不要求球迷先填表。
+交付一份可以直接打开的 HTML。用用户的语言沟通。界面支持简体中文、英语、西班牙语和波兰语，适配手机与桌面。按以下流程代办数据整理、建册和检查，不要求球迷先填表。
+
+## Language and delivery
+
+- Use the fan’s language for the conversation and the album. An explicit request for a different album language takes priority. Set the top-level JSON field `language` to `zh`, `en`, `es` or `pl`. For other languages offer the supported choices. Never translate JSON keys or enum values. Preserve names, diacritics and personal notes verbatim. Keep each player’s ID stable.
+- Confirm the team and matches attended in person. Verify local dates, scores, starters and substitutes who played against published match reports. Exclude unused substitutes and shootout goals. Keep unknown fields blank. Never invent memories. Ask about ambiguous matches before adding them. Keep personal information out of searches and public files.
+- Follow the [input format](references/data.md) and [example](references/example.json). Remove the sample’s `fictional` flag and replace all fictional data. Run `node scripts/build.cjs matches.json my-album.html` with Node.js 18+ using new paths outside the skill. Without a local runtime, supply verified JSON for the [offline generator](assets/球迷卡册生成器.html). Explain that later edits are browser-local and the ZIP backup includes private media.
+- For localized handoff instructions, see [English](docs/en.md), [Español](docs/es.md) or [Polski](docs/pl.md). Verify the selected language on mobile, the player detail view and the exported poster. A language change must leave player counts and memories intact.
 
 ## 确认到场范围
 
